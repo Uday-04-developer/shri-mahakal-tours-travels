@@ -2,6 +2,7 @@ import Navbar from '../components/layout/Navbar';
 import Footer from '../components/layout/Footer';
 import Hero from '../components/home/Hero';
 import Journey from '../components/home/Journey';
+import Stats from '../components/home/Stats';
 import Services from '../components/home/Services';
 import Fleet from '../components/home/Fleet';
 import Pilgrimage from '../components/home/Pilgrimage';
@@ -16,6 +17,7 @@ const Home = () => {
       <main>
         <Hero />
         <Journey />
+        <Stats />
         <Services />
         <Fleet />
         <Pilgrimage />
