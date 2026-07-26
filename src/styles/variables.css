@@ -1,18 +1,53 @@
-/* Brand design tokens — values will be refined during design phases */
+/* Design system tokens — locked. Edit with intention. */
 :root {
-  /* Colors */
-  --color-primary: #8b1a1a;
-  --color-secondary: #c4a35a;
-  --color-accent: #d4af37;
-  --color-bg: #faf8f5;
-  --color-surface: #ffffff;
-  --color-text: #1a1a1a;
-  --color-text-muted: #5c5c5c;
-  --color-border: #e5e0d8;
+  /* Backgrounds */
+  --color-bg: #f7f4ef;
+  --color-bg-secondary: #efe9e0;
+  --color-surface: #fffcf8;
+
+  /* Text */
+  --color-text: #1c1916;
+  --color-text-muted: #6f675f;
+  --color-text-inverse: #f7f4ef;
+
+  /* Brand accents (use sparingly) */
+  --color-accent: #6b1e24;
+  --color-highlight: #b8975a;
+
+  /* UI */
+  --color-border: #e5dfd5;
+  --color-overlay: rgb(18 14 12 / 58%);
+  --color-timeline: #b8975a;
+  --color-timeline-track: rgb(28 25 22 / 12%);
+  --color-focus: #6b1e24;
+
+  /* CTA */
+  --color-cta-bg: #6b1e24;
+  --color-cta-text: #f7f4ef;
+  --color-cta-hover: #54171c;
+
+  /* Legacy aliases (existing usage) */
+  --color-primary: var(--color-accent);
+  --color-secondary: var(--color-highlight);
 
   /* Typography */
-  --font-display: Georgia, 'Times New Roman', serif;
-  --font-body: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  --font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --font-body: 'Manrope', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.35rem;
+  --text-2xl: 1.85rem;
+  --text-display: clamp(2.75rem, 8vw, 5.75rem);
+
+  --leading-tight: 1.05;
+  --leading-snug: 1.25;
+  --leading-normal: 1.6;
+  --tracking-tight: -0.02em;
+  --tracking-wide: 0.08em;
+  --tracking-wider: 0.18em;
 
   /* Spacing */
   --space-xs: 0.25rem;
@@ -21,10 +56,19 @@
   --space-lg: 2rem;
   --space-xl: 4rem;
   --space-2xl: 6rem;
+  --section-space: clamp(5rem, 12vw, 9rem);
 
   /* Layout */
   --container-max: 1200px;
   --nav-height: 80px;
+
+  /* Radius */
+  --radius-sm: 0.35rem;
+  --radius-md: 0.75rem;
+  --radius-pill: 999px;
+
+  /* Shadow (one soft shadow max) */
+  --shadow-soft: 0 8px 28px rgb(28 25 22 / 8%);
 
   /* Motion */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);

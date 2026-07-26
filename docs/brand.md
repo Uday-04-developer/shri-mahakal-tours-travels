@@ -1,5 +1,7 @@
 # Brand
 
-Reference notes for brand voice, colors, and visual direction.
+Shri Mahakal Tours & Travels is a trusted family travel company from Sehore (since 2004).
 
-Populate as design decisions are finalized.
+Visual direction: premium, calm, timeless. Warm ivory, charcoal type, restrained maroon + muted gold. Subtle spiritual cues — not temple branding.
+
+See `docs/design-system.md` for tokens and usage rules.
