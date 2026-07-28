@@ -1,3 +1,5 @@
+import groupTravelImage from '../assets/fleet/Screenshot 2026-07-28 at 4.48.37 PM.png';
+
 // Service offerings — real offerings only; images are placeholders until brand assets arrive
 export const services = [
   {
@@ -55,8 +57,7 @@ export const services = [
     title: 'Tempo Traveller & Group Travel',
     description:
       'Space for families, friends, and groups — travelling together without compromise on comfort.',
-    image:
-      'src/assets/fleet/Screenshot 2026-07-28 at 4.48.37 PM.png',
+    image: groupTravelImage,
     alt: 'Placeholder for group travel by tempo traveller',
     cta: 'Enquire Now',
   },

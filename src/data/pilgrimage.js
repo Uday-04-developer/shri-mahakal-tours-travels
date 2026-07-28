@@ -1,3 +1,11 @@
+import badrinathImage from '../assets/pilgrimage/badrinath.png';
+import kedarnathImage from '../assets/pilgrimage/kedarnath.jpg';
+import mahakaleshwarImage from '../assets/pilgrimage/mahakaleshwar_temple.webp';
+import omkareshwarImage from '../assets/pilgrimage/omkareshwar.jpg';
+import rammandirImage from '../assets/pilgrimage/rammandir.png';
+import vaishnodeviImage from '../assets/pilgrimage/vaishnodevi.jpg';
+import varanasiImage from '../assets/pilgrimage/varanasi.jpg';
+
 export const pilgrimageIntro = {
   eyebrow: 'Sacred Journeys',
   title: 'Sacred Journeys, Built on Trust',
@@ -10,53 +18,49 @@ export const pilgrimageStops = [
     id: 'mahakaleshwar',
     name: 'Mahakaleshwar',
     description: 'Begin close to home with a calm and well-planned darshan journey from Ujjain.',
-    image:'src/assets/pilgrimage/mahakaleshwar_temple.webp',    alt: 'Mahakaleshwar Temple in Ujjain',
+    image: mahakaleshwarImage,
+    alt: 'Mahakaleshwar Temple in Ujjain',
   },
   {
     id: 'omkareshwar',
     name: 'Omkareshwar',
     description: 'A sacred Jyotirlinga route best served with patient drivers and a steady pace.',
-    image:'src/assets/pilgrimage/omkareshwar.jpg'
-    ,alt: 'Omkareshwar temple and river landscape',
+    image: omkareshwarImage,
+    alt: 'Omkareshwar temple and river landscape',
   },
   {
     id: 'ayodhya',
     name: 'Ayodhya',
     description: 'The birthplace of Lord Rama, reached through dependable long-distance travel.',
-    image:
-      'src/assets/pilgrimage/rammandir.png',
+    image: rammandirImage,
     alt: 'Sacred temple architecture in Ayodhya',
   },
   {
     id: 'varanasi',
     name: 'Varanasi',
     description: 'An ancient city of prayer and ritual, suited to travellers who value thoughtful planning.',
-    image:
-      'src/assets/pilgrimage/varanasi.jpg',
+    image: varanasiImage,
     alt: 'Varanasi ghats along the Ganges',
   },
   {
     id: 'vaishno-devi',
     name: 'Vaishno Devi',
     description: 'One of our most requested routes, especially for families travelling together.',
-    image:
-      'src/assets/pilgrimage/vaishnodevi.jpg',
+    image: vaishnodeviImage,
     alt: 'Mountain path toward Vaishno Devi',
   },
   {
     id: 'kedarnath',
     name: 'Kedarnath',
     description: 'A demanding mountain journey prepared with experience, timing, and dependable support.',
-    image:
-      'src/assets/pilgrimage/kedarnath.jpg',
+    image: kedarnathImage,
     alt: 'Kedarnath temple in the Himalayas',
   },
   {
     id: 'badrinath',
     name: 'Badrinath',
     description: 'A fitting final chapter for Char Dham travellers seeking comfort through the last stretch.',
-    image:
-      'src/assets/pilgrimage/badrinath.png',
+    image: badrinathImage,
     alt: 'Badrinath mountain valley landscape',
   },
 ];

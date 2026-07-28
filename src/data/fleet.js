@@ -1,3 +1,5 @@
+import tempoTravellerImage from '../assets/fleet/C6BC7FF9-4304-49AA-AA12-EDAE62767D46_4_5005_c.jpeg';
+
 // Our Fleet — comfort & suitability focused; images are placeholders until brand assets arrive
 export const fleet = [
   {
@@ -17,9 +19,8 @@ export const fleet = [
       'Premium sound system',
       'Individual reading lights',
     ],
-    image:
-    'src/assets/fleet/C6BC7FF9-4304-49AA-AA12-EDAE62767D46_4_5005_c.jpeg',
-      // 'src/assets/fleet/DDEB1911-3BB3-42FF-A4D3-9F6FBF1A19CE.JPG',
+    image: tempoTravellerImage,
+  // alternate: ../assets/fleet/DDEB1911-3BB3-42FF-A4D3-9F6FBF1A19CE.JPG
     alt: 'Placeholder for a Tempo Traveller suited to group travel',
     featured: true,
   },
