@@ -49,6 +49,8 @@
   align-items: flex-start;
   padding-top: var(--nav-height);
   text-align: left;
+  margin-left: 10rem;
+  margin-right: auto;
 }
 
 .hero__headline {

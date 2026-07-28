@@ -34,6 +34,8 @@ const Hero = () => {
           role="presentation"
           width={2400}
           height={1350}
+          fetchPriority="high"
+          decoding="async"
         />
         <div className="hero__overlay" aria-hidden="true" />
       </motion.div>

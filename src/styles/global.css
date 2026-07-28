@@ -10,6 +10,7 @@
 
 html {
   scroll-behavior: auto;
+  scroll-padding-top: calc(var(--nav-height) + 0.75rem);
 }
 
 body {
@@ -20,6 +21,30 @@ body {
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+.skip-link {
+  position: absolute;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.7rem 1rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-cta-bg);
+  color: var(--color-cta-text);
+  font-size: var(--text-sm);
+  font-weight: 650;
+  transform: translateY(-160%);
+  transition: transform var(--duration-fast) ease;
+}
+
+.skip-link:focus {
+  transform: translateY(0);
+}
+
+.skip-link:focus-visible {
+  outline: 2px solid var(--color-text-inverse);
+  outline-offset: 3px;
 }
 
 img,

@@ -93,13 +93,10 @@
 .journey__figure {
   margin: 0;
   width: min(100%, 18rem);
+  aspect-ratio: 4 / 3;
 }
 
-.journey__image {
-  width: 100%;
-  aspect-ratio: 4 / 3;
-  object-fit: cover;
-  object-position: center;
+.journey__figure .tilted-card-img {
   filter: grayscale(18%) contrast(1.02);
 }
 

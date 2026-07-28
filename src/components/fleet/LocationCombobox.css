@@ -1,0 +1,64 @@
+.locationCombo {
+  position: relative;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.locationCombo__label {
+  font-size: var(--text-sm);
+  font-weight: 650;
+  color: var(--color-text);
+}
+
+.locationCombo__input {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+}
+
+.locationCombo__input:focus {
+  outline: 2px solid var(--color-focus);
+  outline-offset: 1px;
+}
+
+.locationCombo__list {
+  position: absolute;
+  top: calc(100% + 0.35rem);
+  left: 0;
+  right: 0;
+  z-index: 20;
+  margin: 0;
+  padding: 0.35rem;
+  list-style: none;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+  max-height: 12rem;
+  overflow-y: auto;
+}
+
+.locationCombo__option {
+  padding: 0.6rem 0.7rem;
+  border-radius: calc(var(--radius-sm) - 0.05rem);
+  color: var(--color-text);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.locationCombo__option--active,
+.locationCombo__option:hover {
+  background: color-mix(in srgb, var(--color-bg-secondary) 72%, var(--color-surface) 28%);
+}
+
+.locationCombo__error {
+  margin: 0;
+  color: var(--color-accent);
+  font-size: 0.9rem;
+  line-height: 1.4;
+}

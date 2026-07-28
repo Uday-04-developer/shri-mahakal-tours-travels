@@ -8,6 +8,7 @@ import {
   useTransform,
 } from 'framer-motion';
 import { journey } from '../../data/journey';
+import TiltedCard from '../ui/TiltedCard';
 import './Journey.css';
 
 const fadeUp = (reduceMotion, delay = 0) => ({
@@ -56,21 +57,26 @@ const JourneyChapter = ({ chapter, index }) => {
         ))}
       </div>
 
-      <motion.figure
+      <motion.div
         className="journey__figure"
         variants={fadeUp(reduceMotion, 0.45)}
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
       >
-        <img
-          className="journey__image"
-          src={chapter.image}
-          alt={chapter.imageAlt}
-          width={900}
-          height={600}
-          loading="lazy"
+        <TiltedCard
+          imageSrc={chapter.image}
+          altText={chapter.imageAlt}
+          captionText={String(chapter.year)}
+          containerHeight="100%"
+          containerWidth="100%"
+          imageHeight="100%"
+          imageWidth="100%"
+          rotateAmplitude={12}
+          scaleOnHover={1.06}
+          showMobileWarning={false}
+          showTooltip
         />
-      </motion.figure>
+      </motion.div>
     </article>
   );
 };

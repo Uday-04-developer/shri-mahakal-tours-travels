@@ -89,18 +89,25 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-  const scrollToSection = (event, target) => {
-    event.preventDefault();
-    const section = document.getElementById(target);
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      window.history.replaceState(null, '', `#${target}`);
-      setActiveSection(target);
-    }
+const scrollToSection = (event, target) => {
+  event.preventDefault();
+  const section = document.getElementById(target);
 
-    setIsMenuOpen(false);
-  };
+  if (section) {
+    section.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    window.history.replaceState(null, '', `#${target}`);
+    setActiveSection(target);
+  }
+
+  setIsMenuOpen(false);
+};
 
   const navLinks = NAV_ITEMS.map(({ label, target }) => (
     <li key={target}>
@@ -139,7 +146,6 @@ const Navbar = () => {
           href="#contact"
           onClick={(event) => scrollToSection(event, 'contact')}
         >
-          <span aria-hidden="true">☎</span>
           Book Now
         </a>
 
@@ -162,6 +168,8 @@ const Navbar = () => {
         className={`navbar__mobile-menu${isMenuOpen ? ' navbar__mobile-menu--open' : ''}`}
         id="mobile-navigation"
         ref={menuRef}
+        role="dialog"
+        aria-modal={isMenuOpen ? 'true' : undefined}
         aria-hidden={!isMenuOpen}
       >
         <div className="navbar__mobile-header">
@@ -188,7 +196,6 @@ const Navbar = () => {
           href="#contact"
           onClick={(event) => scrollToSection(event, 'contact')}
         >
-          <span aria-hidden="true">☎</span>
           Book Now
         </a>
       </div>
