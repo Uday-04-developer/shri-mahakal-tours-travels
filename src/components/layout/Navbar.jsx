@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { animate } from 'framer-motion';
 import './Navbar.css';
 
 const NAV_ITEMS = [
@@ -10,12 +11,25 @@ const NAV_ITEMS = [
   { label: 'Contact', target: 'contact' },
 ];
 
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 const Navbar = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
+  const [isHovering, setIsHovering] = useState(false);
   const menuRef = useRef(null);
   const menuButtonRef = useRef(null);
+  const spotlightNavRef = useRef(null);
+  const spotlightX = useRef(0);
+  const ambienceX = useRef(0);
+
+  const activeIndex = Math.max(
+    0,
+    NAV_ITEMS.findIndex((item) => item.target === activeSection),
+  );
 
   useEffect(() => {
     const updateNavigation = () => {
@@ -89,38 +103,109 @@ const Navbar = () => {
     };
   }, [isMenuOpen]);
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  useEffect(() => {
+    const nav = spotlightNavRef.current;
+    if (!nav || prefersReducedMotion()) {
+      return undefined;
+    }
 
-const scrollToSection = (event, target) => {
-  event.preventDefault();
-  const section = document.getElementById(target);
+    const getActiveCenterX = () => {
+      const activeItem = nav.querySelector(`[data-index="${activeIndex}"]`);
+      if (!activeItem) {
+        return null;
+      }
 
-  if (section) {
-    section.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'start',
+      const navRect = nav.getBoundingClientRect();
+      const itemRect = activeItem.getBoundingClientRect();
+      return itemRect.left - navRect.left + itemRect.width / 2;
+    };
+
+    const handleMouseMove = (event) => {
+      const rect = nav.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      setIsHovering(true);
+      spotlightX.current = x;
+      nav.style.setProperty('--spotlight-x', `${x}px`);
+    };
+
+    const handleMouseLeave = () => {
+      setIsHovering(false);
+      const targetX = getActiveCenterX();
+      if (targetX == null) {
+        return;
+      }
+
+      animate(spotlightX.current, targetX, {
+        type: 'spring',
+        stiffness: 200,
+        damping: 20,
+        onUpdate: (value) => {
+          spotlightX.current = value;
+          nav.style.setProperty('--spotlight-x', `${value}px`);
+        },
+      });
+    };
+
+    nav.addEventListener('mousemove', handleMouseMove);
+    nav.addEventListener('mouseleave', handleMouseLeave);
+
+    return () => {
+      nav.removeEventListener('mousemove', handleMouseMove);
+      nav.removeEventListener('mouseleave', handleMouseLeave);
+    };
+  }, [activeIndex]);
+
+  useEffect(() => {
+    const nav = spotlightNavRef.current;
+    if (!nav) {
+      return undefined;
+    }
+
+    const activeItem = nav.querySelector(`[data-index="${activeIndex}"]`);
+    if (!activeItem) {
+      return undefined;
+    }
+
+    const navRect = nav.getBoundingClientRect();
+    const itemRect = activeItem.getBoundingClientRect();
+    const targetX = itemRect.left - navRect.left + itemRect.width / 2;
+
+    if (prefersReducedMotion()) {
+      ambienceX.current = targetX;
+      spotlightX.current = targetX;
+      nav.style.setProperty('--ambience-x', `${targetX}px`);
+      nav.style.setProperty('--spotlight-x', `${targetX}px`);
+      return undefined;
+    }
+
+    const controls = animate(ambienceX.current, targetX, {
+      type: 'spring',
+      stiffness: 200,
+      damping: 20,
+      onUpdate: (value) => {
+        ambienceX.current = value;
+        nav.style.setProperty('--ambience-x', `${value}px`);
+      },
     });
-    window.history.replaceState(null, '', `#${target}`);
-    setActiveSection(target);
-  }
 
-  setIsMenuOpen(false);
-};
+    return () => controls.stop();
+  }, [activeIndex, isScrolled]);
 
-  const navLinks = NAV_ITEMS.map(({ label, target }) => (
-    <li key={target}>
-      <a
-        className={`navbar__link${activeSection === target ? ' navbar__link--active' : ''}`}
-        href={`#${target}`}
-        aria-current={activeSection === target ? 'page' : undefined}
-        onClick={(event) => scrollToSection(event, target)}
-      >
-        {label}
-      </a>
-    </li>
-  ));
+  const scrollToSection = (event, target) => {
+    event.preventDefault();
+    const section = document.getElementById(target);
+
+    if (section) {
+      section.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'start',
+      });
+      window.history.replaceState(null, '', `#${target}`);
+      setActiveSection(target);
+    }
+
+    setIsMenuOpen(false);
+  };
 
   return (
     <header className={`navbar${isScrolled ? ' navbar--scrolled' : ''}`}>
@@ -137,8 +222,32 @@ const scrollToSection = (event, target) => {
           <span className="navbar__brand-name">Shri Mahakal Tours &amp; Travels</span>
         </a>
 
-        <nav className="navbar__desktop-nav" aria-label="Primary navigation">
-          <ul className="navbar__links">{navLinks}</ul>
+        <nav
+          ref={spotlightNavRef}
+          className={`navbar__desktop-nav${isHovering ? ' navbar__desktop-nav--hover' : ''}`}
+          aria-label="Primary navigation"
+          style={{
+            '--spotlight-x': '50%',
+            '--ambience-x': '50%',
+          }}
+        >
+          <ul className="navbar__links">
+            {NAV_ITEMS.map(({ label, target }, index) => (
+              <li key={target}>
+                <a
+                  className={`navbar__link${activeSection === target ? ' navbar__link--active' : ''}`}
+                  href={`#${target}`}
+                  data-index={index}
+                  aria-current={activeSection === target ? 'page' : undefined}
+                  onClick={(event) => scrollToSection(event, target)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
+          <span className="navbar__spotlight" aria-hidden="true" />
+          <span className="navbar__ambience" aria-hidden="true" />
         </nav>
 
         <a
@@ -188,7 +297,20 @@ const scrollToSection = (event, target) => {
         </div>
 
         <nav aria-label="Mobile navigation">
-          <ul className="navbar__mobile-links">{navLinks}</ul>
+          <ul className="navbar__mobile-links">
+            {NAV_ITEMS.map(({ label, target }) => (
+              <li key={target}>
+                <a
+                  className={`navbar__link${activeSection === target ? ' navbar__link--active' : ''}`}
+                  href={`#${target}`}
+                  aria-current={activeSection === target ? 'page' : undefined}
+                  onClick={(event) => scrollToSection(event, target)}
+                >
+                  {label}
+                </a>
+              </li>
+            ))}
+          </ul>
         </nav>
 
         <a

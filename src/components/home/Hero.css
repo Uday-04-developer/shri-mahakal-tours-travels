@@ -3,7 +3,8 @@
   display: grid;
   min-height: 100vh;
   min-height: 100dvh;
-  place-items: center;
+  place-items: center start;
+  padding-inline: 1.5rem;
   overflow: hidden;
   color: var(--color-text-inverse);
   background: #1a1714;
@@ -44,12 +45,12 @@
   position: relative;
   z-index: 1;
   display: flex;
-  width: min(100% - 3rem, 52rem);
+  width: min(100%, 42rem);
   flex-direction: column;
   align-items: flex-start;
   padding-top: var(--nav-height);
   text-align: left;
-  margin-left: 10rem;
+  margin-left: 0;
   margin-right: auto;
 }
 
@@ -187,11 +188,24 @@
   }
 }
 
+@media (min-width: 900px) {
+  .hero {
+    padding-inline: clamp(1.5rem, 4vw, 3rem);
+  }
+}
+
 @media (max-width: 720px) {
+  .hero {
+    place-items: center;
+    padding-inline: 1rem;
+  }
+
   .hero__content {
-    width: min(100% - 2rem, 52rem);
+    width: 100%;
     align-items: center;
     text-align: center;
+    margin-left: 0;
+    margin-right: 0;
   }
 
   .hero__actions {
