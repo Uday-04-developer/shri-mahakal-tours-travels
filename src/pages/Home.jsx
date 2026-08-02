@@ -4,6 +4,7 @@ import Hero from '../components/home/Hero';
 import Journey from '../components/home/Journey';
 import Stats from '../components/home/Stats';
 import Trust from '../components/home/Trust';
+import Stories from '../components/home/Stories';
 import Services from '../components/home/Services';
 import Fleet from '../components/home/Fleet';
 import Pilgrimage from '../components/home/Pilgrimage';
@@ -22,6 +23,7 @@ const Home = () => {
         <Journey />
         <Stats />
         <Trust />
+        <Stories />
         <Services />
         <Fleet />
         <Pilgrimage />

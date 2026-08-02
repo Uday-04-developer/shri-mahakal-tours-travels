@@ -1,0 +1,126 @@
+.draggable-card-container {
+  position: relative;
+  perspective: 3000px;
+}
+
+.draggable-card-body {
+  /* Absolute seat — NO ancestor transform (that breaks re-drag in Framer Motion) */
+  position: absolute;
+  top: calc(50% + var(--card-y, 0%));
+  left: calc(50% + var(--card-x, 0%));
+  /* Independent CSS translate — does not fight FM's transform for drag/tilt */
+  translate: -50% -50%;
+  width: clamp(11.5rem, 22vw, 16rem);
+  min-height: clamp(14.5rem, 28vw, 20rem);
+  padding: 0;
+  border-radius: var(--radius-md);
+  box-shadow:
+    0 14px 32px rgba(35, 25, 18, 0.1),
+    0 1px 0 rgba(255, 255, 255, 0.88) inset;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition:
+    box-shadow 180ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draggable-card-clip {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  width: 100%;
+  height: 100%;
+  min-height: inherit;
+  border: 1px solid color-mix(in srgb, var(--color-border) 70%, #b8975a 30%);
+  border-radius: inherit;
+  background: var(--color-surface);
+  transition: border-color 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draggable-card-body--hover {
+  box-shadow:
+    0 22px 40px rgba(35, 25, 18, 0.14),
+    0 1px 0 rgba(255, 255, 255, 0.9) inset;
+  filter: brightness(1.03);
+}
+
+.draggable-card-body--hover .draggable-card-clip {
+  border-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-border) 28%);
+}
+
+.draggable-card-body--dragging {
+  cursor: grabbing;
+  box-shadow:
+    0 28px 52px rgba(35, 25, 18, 0.18),
+    0 1px 0 rgba(255, 255, 255, 0.92) inset;
+  filter: brightness(1.04);
+  transition:
+    box-shadow 120ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 120ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draggable-card-body--dragging .draggable-card-clip {
+  border-color: color-mix(in srgb, var(--color-accent) 72%, var(--color-border) 28%);
+}
+
+.draggable-card-body:active {
+  cursor: grabbing;
+}
+
+.draggable-card-glare {
+  pointer-events: none;
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  mix-blend-mode: soft-light;
+}
+
+.draggable-card-glare--hover {
+  opacity: 0;
+  transition: opacity 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.draggable-card-glare--hover.is-on {
+  opacity: 0.1;
+}
+
+@media (max-width: 720px) {
+  .draggable-card-body {
+    /* Tighter scatter on small screens */
+    top: calc(50% + (var(--card-y, 0%) * 0.55));
+    left: calc(50% + (var(--card-x, 0%) * 0.55));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draggable-card-body {
+    position: relative;
+    top: auto;
+    left: auto;
+    translate: none;
+    cursor: default;
+    transition: none;
+    filter: none;
+  }
+
+  .draggable-card-clip {
+    transition: none;
+  }
+
+  .draggable-card-body--hover,
+  .draggable-card-body--dragging {
+    box-shadow:
+      0 14px 32px rgba(35, 25, 18, 0.1),
+      0 1px 0 rgba(255, 255, 255, 0.88) inset;
+    filter: none;
+  }
+
+  .draggable-card-body--hover .draggable-card-clip,
+  .draggable-card-body--dragging .draggable-card-clip {
+    border-color: color-mix(in srgb, var(--color-border) 70%, #b8975a 30%);
+  }
+}
