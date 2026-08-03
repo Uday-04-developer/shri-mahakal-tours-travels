@@ -105,13 +105,14 @@
 }
 
 .trust__art {
+  /* Sit above the fixed ScrollCar rail (z-index 40) so the fleet stack stays clickable */
   position: relative;
+  z-index: 50;
 }
 
 .trust__artFrame {
   position: relative;
   overflow: hidden;
-  min-height: clamp(28rem, 46vw, 38rem);
   border: 1px solid color-mix(in srgb, var(--color-border) 78%, #b8975a 22%);
   border-radius: clamp(1.6rem, 2.4vw, 2.2rem);
   background: #efe7dc;
@@ -120,117 +121,47 @@
     0 1px 0 rgba(255, 255, 255, 0.9) inset;
 }
 
-.trust__artFrame::before,
-.trust__artFrame::after {
-  content: '';
-  position: absolute;
-  border-radius: 999px;
-  background: color-mix(in srgb, #b8975a 18%, transparent);
-  filter: blur(2px);
+.trust__artFrame--vehicles {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 0.85rem;
+  min-height: 0;
+  max-height: min(34rem, 78vh);
+  padding: clamp(1rem, 2.2vw, 1.45rem);
+  overflow: hidden;
 }
 
-.trust__artFrame::before {
-  top: 14%;
-  right: 8%;
-  width: 6.5rem;
-  height: 6.5rem;
-}
-
-.trust__artFrame::after {
-  bottom: 10%;
-  left: 10%;
-  width: 8rem;
-  height: 8rem;
-}
-
-.trust__artSvg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-}
-
-.trust__artPanel {
-  fill: rgba(255, 255, 255, 0.42);
-  stroke: rgba(184, 151, 90, 0.4);
-  stroke-width: 2;
-}
-
-.trust__artRoute {
-  fill: none;
-  stroke: #6b1e24;
-  stroke-linecap: round;
-  stroke-width: 4;
-}
-
-.trust__artRoute--soft {
-  stroke: #b8975a;
-  stroke-width: 3;
-  stroke-dasharray: 4 10;
-}
-
-.trust__artDot {
-  fill: #b8975a;
-}
-
-.trust__artDot--active {
-  fill: #6b1e24;
-}
-
-.trust__artVehicle {
-  fill: rgba(247, 244, 239, 0.84);
-  stroke: rgba(107, 30, 36, 0.78);
-  stroke-width: 2;
-}
-
-.trust__artWindow {
-  fill: rgba(184, 151, 90, 0.18);
-  stroke: rgba(184, 151, 90, 0.3);
-  stroke-width: 1;
-}
-
-.trust__artWheel {
-  fill: #6b1e24;
-}
-
-.trust__artStar {
-  fill: rgba(184, 151, 90, 0.88);
-}
-
-.trust__artBadge {
-  position: absolute;
-  display: inline-flex;
-  align-items: center;
-  min-height: 2.3rem;
-  padding: 0.5rem 0.9rem;
-  border: 1px solid color-mix(in srgb, #b8975a 38%, white 62%);
-  border-radius: var(--radius-pill);
-  background: rgba(255, 255, 255, 0.86);
-  color: var(--color-text);
-  font-size: 0.8rem;
-  font-weight: 650;
-  letter-spacing: 0.05em;
+.trust__artEyebrow {
+  margin: 0;
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.trust__artBadge--top {
-  top: 1.35rem;
-  left: 1.35rem;
+.trust__vehicleStack {
+  min-height: 0;
 }
 
-.trust__artBadge--bottom {
-  right: 1.35rem;
-  bottom: 1.35rem;
+.trust__vehicleStack .vehicleStack__stage {
+  max-height: min(18rem, 44vw);
 }
 
 @media (min-width: 960px) {
+  .trust {
+    /* Keep fleet art clear of the fixed ScrollCar rail */
+    padding-right: 5.75rem;
+  }
+
   .trust__layout {
     grid-template-columns: minmax(0, 1.05fr) minmax(20rem, 0.95fr);
-    align-items: center;
+    align-items: start;
   }
 
   .trust__art {
     order: 2;
+    min-width: 0;
   }
 
   .trust__content {
@@ -241,6 +172,14 @@
 @media (max-width: 959px) {
   .trust__art {
     order: -1;
+  }
+
+  .trust__artFrame--vehicles {
+    max-height: none;
+  }
+
+  .trust__vehicleStack .vehicleStack__stage {
+    max-height: 15rem;
   }
 }
 
@@ -258,18 +197,7 @@
     border-top: 1px solid color-mix(in srgb, var(--color-border) 82%, #b8975a 18%);
   }
 
-  .trust__artFrame {
-    min-height: 22rem;
-  }
-
-  .trust__artBadge {
-    font-size: 0.72rem;
-    letter-spacing: 0.04em;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .trust__artFrame {
-    animation: none;
+  .trust__artFrame--vehicles {
+    padding: 0.9rem;
   }
 }

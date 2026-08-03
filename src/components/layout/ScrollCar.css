@@ -102,6 +102,23 @@
   font-weight: 750;
   letter-spacing: 0.08em;
   pointer-events: none;
+  transition: color 320ms ease;
+}
+
+/* Dark hero — light ring so it stays readable */
+.scrollCar--onHero .scrollCar__ring {
+  color: color-mix(in srgb, #f7f4ef 88%, #b8975a 12%);
+}
+
+.scrollCar--onHero .scrollCar__road {
+  opacity: 0.7;
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, #f7f4ef 55%, #b8975a 45%) 0 5px,
+      transparent 5px 13px
+    ),
+    color-mix(in srgb, #f7f4ef 35%, transparent);
 }
 
 .scrollCar__glow {

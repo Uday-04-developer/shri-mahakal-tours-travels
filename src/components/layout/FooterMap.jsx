@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { CONTACT } from '../../config/contact';
 import './FooterMap.css';
@@ -6,16 +6,37 @@ import './FooterMap.css';
 /**
  * Compact office map preview for the footer.
  * Click anywhere → Google Maps directions (new tab).
- * Map iframe is decorative (pointer-events off); GSAP animates the pin.
+ * Iframe loads only when the card is near the viewport.
  */
 const FooterMap = () => {
   const rootRef = useRef(null);
   const pinRef = useRef(null);
+  const [mapSrc, setMapSrc] = useState('');
   const { mapsUrl, mapsCoords, address } = CONTACT;
   const { lat, lng } = mapsCoords;
 
   const embedSrc = `https://maps.google.com/maps?q=${lat},${lng}&z=15&hl=en&output=embed`;
   const label = `${address.line1}, ${address.line2}`;
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') {
+      setMapSrc(embedSrc);
+      return undefined;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setMapSrc(embedSrc);
+          io.disconnect();
+        }
+      },
+      { rootMargin: '200px 0px', threshold: 0 },
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, [embedSrc]);
 
   useEffect(() => {
     const root = rootRef.current;
@@ -81,14 +102,18 @@ const FooterMap = () => {
       aria-label={`Open office location on Google Maps — ${label}`}
     >
       <div className="footerMap__frame" aria-hidden="true">
-        <iframe
-          className="footerMap__embed"
-          src={embedSrc}
-          title=""
-          loading="lazy"
-          referrerPolicy="no-referrer-when-downgrade"
-          tabIndex={-1}
-        />
+        {mapSrc ? (
+          <iframe
+            className="footerMap__embed"
+            src={mapSrc}
+            title=""
+            loading="lazy"
+            referrerPolicy="no-referrer-when-downgrade"
+            tabIndex={-1}
+          />
+        ) : (
+          <span className="footerMap__placeholder" />
+        )}
         <span className="footerMap__veil" />
         <span ref={pinRef} className="footerMap__pin">
           <span className="footerMap__pinHead" />

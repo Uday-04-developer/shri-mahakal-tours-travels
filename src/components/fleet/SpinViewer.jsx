@@ -50,6 +50,12 @@ const SpinViewer = ({
   const autoTimerRef = useRef(null);
   const autoStepsRef = useRef(0);
   const introDoneRef = useRef(false);
+  const visibleRef = useRef(
+    typeof IntersectionObserver === 'undefined',
+  );
+  const [shouldLoad, setShouldLoad] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
   const [ready, setReady] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -155,10 +161,22 @@ const SpinViewer = ({
   }, []);
 
   const startAuto = useCallback(() => {
-    if (reduceMotion || frameCount < 2 || draggingRef.current || !ready) return;
+    if (
+      reduceMotion ||
+      frameCount < 2 ||
+      draggingRef.current ||
+      !ready ||
+      !visibleRef.current
+    ) {
+      return;
+    }
     stopAuto();
 
     const tick = () => {
+      if (!visibleRef.current) {
+        stopAuto();
+        return;
+      }
       setFrame(frameIndexRef.current + 1);
       autoStepsRef.current += 1;
 
@@ -184,8 +202,35 @@ const SpinViewer = ({
     }, RESUME_DELAY_MS);
   }, [startAuto]);
 
+  // Defer heavy frame decode until near viewport; pause spin when off-screen
   useEffect(() => {
-    if (frameCount === 0) return undefined;
+    const root = rootRef.current;
+    if (!root) return undefined;
+
+    if (typeof IntersectionObserver === 'undefined') {
+      visibleRef.current = true;
+      return undefined;
+    }
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        const onScreen = entry.isIntersecting;
+        visibleRef.current = onScreen;
+        if (onScreen) {
+          setShouldLoad(true);
+          startAuto();
+        } else {
+          stopAuto();
+        }
+      },
+      { rootMargin: '240px 0px', threshold: 0.05 },
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, [startAuto, stopAuto]);
+
+  useEffect(() => {
+    if (!shouldLoad || frameCount === 0) return undefined;
 
     let cancelled = false;
     imagesRef.current = [];
@@ -223,7 +268,7 @@ const SpinViewer = ({
     return () => {
       cancelled = true;
     };
-  }, [frames, frameCount, drawFrame]);
+  }, [shouldLoad, frames, frameCount, drawFrame]);
 
   // Plate entrance when ready
   useEffect(() => {

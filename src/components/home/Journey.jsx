@@ -105,9 +105,8 @@ const Journey = () => {
     >
       <div className="journey__curvedLoop">
         <CurvedLoop
-        marqueeText="Welcome ✦ To ✦ Shri Mahakal Tours & Travels ✦ Where Every Journey Becomes A Memory ✦ Since 2004 ✦ "
+          marqueeText="Welcome ✦ To ✦ Shri Mahakal Tours & Travels ✦ Where Every Journey Becomes A Memory ✦ Since 2004 ✦ "
           speed={2}
-          curveAmount={140}
           direction="left"
           interactive
           className="journey__curvedText"

@@ -1,28 +1,8 @@
-import { useEffect } from 'react';
-import { motion, useAnimation, useMotionValue } from 'framer-motion';
 import './CircularText.css';
 
-const getRotationTransition = (duration, from, loop = true) => ({
-  from,
-  to: from + 360,
-  ease: 'linear',
-  duration,
-  type: 'tween',
-  repeat: loop ? Infinity : 0,
-});
-
-const getTransition = (duration, from) => ({
-  rotate: getRotationTransition(duration, from),
-  scale: {
-    type: 'spring',
-    damping: 20,
-    stiffness: 300,
-  },
-});
-
 /**
- * Spinning circular letter ring (React Bits pattern, framer-motion).
- * radius — pixel offset from center so letters sit outside a child badge.
+ * Spinning circular letter ring — CSS animation (GPU), no framer-motion loop.
+ * Hover speeds up via class; respects prefers-reduced-motion.
  */
 const CircularText = ({
   text = '',
@@ -32,71 +12,23 @@ const CircularText = ({
   className = '',
 }) => {
   const letters = Array.from(text);
-  const controls = useAnimation();
-  const rotation = useMotionValue(0);
-
-  useEffect(() => {
-    const start = rotation.get();
-    controls.start({
-      rotate: start + 360,
-      scale: 1,
-      transition: getTransition(spinDuration, start),
-    });
-  }, [spinDuration, text, onHover, controls, rotation]);
-
-  const handleHoverStart = () => {
-    const start = rotation.get();
-    if (!onHover) return;
-
-    let transitionConfig;
-    let scaleVal = 1;
-
-    switch (onHover) {
-      case 'slowDown':
-        transitionConfig = getTransition(spinDuration * 2, start);
-        break;
-      case 'speedUp':
-        transitionConfig = getTransition(spinDuration / 4, start);
-        break;
-      case 'pause':
-        transitionConfig = {
-          rotate: { type: 'spring', damping: 20, stiffness: 300 },
-          scale: { type: 'spring', damping: 20, stiffness: 300 },
-        };
-        scaleVal = 1;
-        break;
-      case 'goBonkers':
-        transitionConfig = getTransition(spinDuration / 20, start);
-        scaleVal = 0.8;
-        break;
-      default:
-        transitionConfig = getTransition(spinDuration, start);
-    }
-
-    controls.start({
-      rotate: start + 360,
-      scale: scaleVal,
-      transition: transitionConfig,
-    });
-  };
-
-  const handleHoverEnd = () => {
-    const start = rotation.get();
-    controls.start({
-      rotate: start + 360,
-      scale: 1,
-      transition: getTransition(spinDuration, start),
-    });
-  };
+  const hoverClass =
+    onHover === 'speedUp'
+      ? 'circular-text--hover-speed'
+      : onHover === 'slowDown'
+        ? 'circular-text--hover-slow'
+        : onHover === 'pause'
+          ? 'circular-text--hover-pause'
+          : onHover === 'goBonkers'
+            ? 'circular-text--hover-bonkers'
+            : '';
 
   return (
-    <motion.div
-      className={`circular-text${className ? ` ${className}` : ''}`}
-      style={{ rotate: rotation }}
-      initial={{ rotate: 0 }}
-      animate={controls}
-      onMouseEnter={handleHoverStart}
-      onMouseLeave={handleHoverEnd}
+    <div
+      className={`circular-text${hoverClass ? ` ${hoverClass}` : ''}${
+        className ? ` ${className}` : ''
+      }`}
+      style={{ '--circular-spin-duration': `${spinDuration}s` }}
       aria-hidden="true"
     >
       {letters.map((letter, i) => {
@@ -104,12 +36,12 @@ const CircularText = ({
         const transform = `rotate(${rotationDeg}deg) translateY(-${radius}px)`;
 
         return (
-          <span key={`${letter}-${i}`} style={{ transform, WebkitTransform: transform }}>
+          <span key={`${letter}-${i}`} style={{ transform }}>
             {letter === ' ' ? '\u00A0' : letter}
           </span>
         );
       })}
-    </motion.div>
+    </div>
   );
 };
 

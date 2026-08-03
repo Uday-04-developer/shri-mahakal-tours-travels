@@ -1,10 +1,12 @@
 .circular-text {
+  --circular-spin-duration: 20s;
   position: relative;
   width: 100%;
   height: 100%;
   margin: 0;
   border-radius: 50%;
-  color: #6b1e24;
+  /* Inherit from parent modifiers (e.g. .scrollCar__ring / --onHero) */
+  color: inherit;
   font-family: var(--font-body, 'Manrope', sans-serif);
   font-weight: 750;
   text-align: center;
@@ -12,9 +14,10 @@
   letter-spacing: 0.02em;
   cursor: inherit;
   transform-origin: 50% 50%;
-  -webkit-transform-origin: 50% 50%;
   pointer-events: none;
   user-select: none;
+  will-change: transform;
+  animation: circular-text-spin var(--circular-spin-duration) linear infinite;
 }
 
 .circular-text span {
@@ -30,5 +33,40 @@
   font-size: inherit;
   line-height: 1;
   transform-origin: center center;
-  transition: color 0.35s ease;
+}
+
+/* Hover variants — driven by parent .scrollCar__marker */
+.scrollCar__marker:hover .circular-text--hover-speed,
+.scrollCar__marker:focus-visible .circular-text--hover-speed {
+  animation-duration: calc(var(--circular-spin-duration) / 4);
+}
+
+.scrollCar__marker:hover .circular-text--hover-slow,
+.scrollCar__marker:focus-visible .circular-text--hover-slow {
+  animation-duration: calc(var(--circular-spin-duration) * 2);
+}
+
+.scrollCar__marker:hover .circular-text--hover-pause,
+.scrollCar__marker:focus-visible .circular-text--hover-pause {
+  animation-play-state: paused;
+}
+
+.scrollCar__marker:hover .circular-text--hover-bonkers,
+.scrollCar__marker:focus-visible .circular-text--hover-bonkers {
+  animation-duration: calc(var(--circular-spin-duration) / 20);
+}
+
+@keyframes circular-text-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .circular-text {
+    animation: none;
+  }
 }

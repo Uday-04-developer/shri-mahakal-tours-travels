@@ -208,7 +208,11 @@ const Navbar = () => {
   };
 
   return (
-    <header className={`navbar${isScrolled ? ' navbar--scrolled' : ''}`}>
+    <header
+      className={`navbar${isScrolled ? ' navbar--scrolled' : ''}${
+        isMenuOpen ? ' navbar--menu-open' : ''
+      }`}
+    >
       <div className="navbar__container">
         <a
           className="navbar__brand"

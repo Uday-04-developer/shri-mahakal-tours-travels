@@ -62,23 +62,18 @@ const ScrollCar = () => {
             scrub: 0.65,
             invalidateOnRefresh: true,
             onUpdate: (self) => {
-              const lean = gsap.utils.clamp(-6, 6, self.getVelocity() / 240);
-              gsap.to(marker, {
-                rotate: lean,
-                duration: 0.35,
-                ease: 'power2.out',
-                overwrite: 'auto',
+              const velocity = self.getVelocity();
+              const lean = gsap.utils.clamp(-6, 6, velocity / 240);
+              // Direct sets — avoid spawning tweens on every scrub tick
+              gsap.set(marker, { rotate: lean });
+              gsap.set(glow, {
+                opacity: 0.28 + Math.min(0.4, Math.abs(velocity) / 2800),
+                scale: 0.85 + Math.min(0.3, Math.abs(velocity) / 4000),
               });
-              gsap.to(glow, {
-                opacity: 0.28 + Math.min(0.4, Math.abs(self.getVelocity()) / 2800),
-                scale: 0.85 + Math.min(0.3, Math.abs(self.getVelocity()) / 4000),
-                duration: 0.35,
-                overwrite: 'auto',
-              });
-              marker.setAttribute(
-                'aria-valuenow',
-                String(Math.round(self.progress * 100)),
-              );
+              const nextAria = String(Math.round(self.progress * 100));
+              if (marker.getAttribute('aria-valuenow') !== nextAria) {
+                marker.setAttribute('aria-valuenow', nextAria);
+              }
             },
           },
         });
@@ -94,6 +89,26 @@ const ScrollCar = () => {
           ease: 'power3.out',
           delay: 0.35,
         });
+
+        // Light ring over dark hero; maroon again once past #home
+        const hero = document.getElementById('home');
+        if (hero) {
+          ScrollTrigger.create({
+            trigger: hero,
+            start: 'top top',
+            end: 'bottom top',
+            onToggle: (self) => {
+              root.classList.toggle('scrollCar--onHero', self.isActive);
+            },
+            onRefresh: (self) => {
+              root.classList.toggle('scrollCar--onHero', self.isActive);
+            },
+          });
+          // Initial state (often already in hero on load)
+          if (hero.getBoundingClientRect().bottom > 0) {
+            root.classList.add('scrollCar--onHero');
+          }
+        }
 
         // Drag / click the rail → page scroll (car stays locked via scrub)
         let dragging = false;
@@ -186,6 +201,7 @@ const ScrollCar = () => {
           rail.removeEventListener('pointercancel', endDrag);
           marker.removeEventListener('keydown', onKeyDown);
           root.classList.remove('scrollCar--dragging');
+          root.classList.remove('scrollCar--onHero');
         };
       },
     );
@@ -211,7 +227,7 @@ const ScrollCar = () => {
           tabIndex={0}
         >
           <CircularText
-            text="MAHAKAL * TOURS&TRAVELS * "
+            text="Shree * MAHAKAL * TOURS & TRAVELS * "
             spinDuration={18}
             onHover="speedUp"
             radius={40}

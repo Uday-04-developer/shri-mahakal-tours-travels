@@ -45,6 +45,13 @@
   filter: saturate(0.82) contrast(0.96);
 }
 
+.footerMap__placeholder {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 48%, #f3ebe0 0%, #e8dfd2 55%, #ddd2c2 100%);
+}
+
 .footerMap__veil {
   position: absolute;
   inset: 0;
