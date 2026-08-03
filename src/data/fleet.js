@@ -1,4 +1,5 @@
 import tempoTravellerImage from '../assets/fleet/C6BC7FF9-4304-49AA-AA12-EDAE62767D46_4_5005_c.jpeg';
+import { ertigaFrames, ertigaPoster } from './ertigaFrames';
 
 // Our Fleet — comfort & suitability focused; images are placeholders until brand assets arrive
 export const fleet = [
@@ -20,7 +21,7 @@ export const fleet = [
       'Individual reading lights',
     ],
     image: tempoTravellerImage,
-  // alternate: ../assets/fleet/DDEB1911-3BB3-42FF-A4D3-9F6FBF1A19CE.JPG
+    // alternate: ../assets/fleet/DDEB1911-3BB3-42FF-A4D3-9F6FBF1A19CE.JPG
     alt: 'Placeholder for a Tempo Traveller suited to group travel',
     featured: true,
   },
@@ -38,14 +39,14 @@ export const fleet = [
   },
   {
     id: 'suv',
-    category: 'SUV',
+    category: 'SUV · Ertiga',
     title: 'Extra room for family holidays.',
     capacity: '6–7 seats',
     idealFor: 'Family holidays, extra luggage, long routes',
     features: ['Spacious luggage space', 'Clean interiors', 'Regularly maintained vehicles'],
-    image:
-      'https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder for an SUV suited to family travel',
+    image: ertigaPoster,
+    spinFrames: ertigaFrames,
+    alt: 'Maruti Suzuki Ertiga — drag to spin 360 view',
     featured: false,
   },
   {

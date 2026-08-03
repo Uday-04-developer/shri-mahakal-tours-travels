@@ -4,6 +4,7 @@ import { fleet, fleetTrust } from '../../data/fleet';
 import TiltedCard from '../ui/TiltedCard';
 import PlanJourneyCta from '../ui/PlanJourneyCta';
 import VehicleModal from '../fleet/VehicleModal';
+import SpinViewer from '../fleet/SpinViewer';
 import './Fleet.css';
 
 const fadeUp = (reduceMotion, delay = 0) => ({
@@ -21,28 +22,37 @@ const FleetCard = ({ vehicle, index, onEnquire }) => {
   const reduceMotion = useReducedMotion();
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, amount: 0.3 });
+  const hasSpin = Array.isArray(vehicle.spinFrames) && vehicle.spinFrames.length > 1;
 
   return (
     <article ref={ref} className="fleet__item">
       <motion.div
-        className="fleet__media"
+        className={`fleet__media${hasSpin ? ' fleet__media--spin' : ''}`}
         variants={fadeUp(reduceMotion, index * 0.08)}
         initial="hidden"
         animate={isInView ? 'visible' : 'hidden'}
       >
-        <TiltedCard
-          imageSrc={vehicle.image}
-          altText={vehicle.alt}
-          captionText={vehicle.title}
-          containerHeight="100%"
-          containerWidth="100%"
-          imageHeight="100%"
-          imageWidth="100%"
-          rotateAmplitude={12}
-          scaleOnHover={1.06}
-          showMobileWarning={false}
-          showTooltip
-        />
+        {hasSpin ? (
+          <SpinViewer
+            frames={vehicle.spinFrames}
+            alt={vehicle.alt}
+            hint="Drag to spin · Ertiga 360"
+          />
+        ) : (
+          <TiltedCard
+            imageSrc={vehicle.image}
+            altText={vehicle.alt}
+            captionText={vehicle.title}
+            containerHeight="100%"
+            containerWidth="100%"
+            imageHeight="100%"
+            imageWidth="100%"
+            rotateAmplitude={12}
+            scaleOnHover={1.06}
+            showMobileWarning={false}
+            showTooltip
+          />
+        )}
       </motion.div>
 
       <motion.div

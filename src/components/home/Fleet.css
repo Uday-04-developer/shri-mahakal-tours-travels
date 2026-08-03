@@ -233,6 +233,13 @@
   transition: box-shadow 250ms ease;
 }
 
+.fleet__media--spin {
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--color-border) 78%, #b8975a 22%);
+  background: #e8dfd2;
+  box-shadow: 0 12px 32px rgb(35 25 18 / 6%);
+}
+
 .fleet__copy {
   display: grid;
   gap: 0.5rem;
