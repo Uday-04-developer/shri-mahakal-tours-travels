@@ -1,5 +1,9 @@
 import tempoTravellerImage from '../assets/fleet/C6BC7FF9-4304-49AA-AA12-EDAE62767D46_4_5005_c.jpeg';
+import { auraFrames, auraPoster } from './auraFrames';
 import { ertigaFrames, ertigaPoster } from './ertigaFrames';
+import { forceBusFrames, forceBusPoster } from './forceBusFrames';
+import { forceTravellerFrames, forceTravellerPoster } from './forceTravellerFrames';
+import { innovaFrames, innovaPoster } from './innovaFrames';
 
 // Our Fleet — comfort & suitability focused; images are placeholders until brand assets arrive
 export const fleet = [
@@ -27,14 +31,18 @@ export const fleet = [
   },
   {
     id: 'sedan',
-    category: 'Sedan',
+    category: 'Sedan · Aura',
     title: 'City to airport, without the rush.',
     capacity: '4+1 seats',
     idealFor: 'Airport transfers, couples, business travel',
     features: ['Clean interiors', 'Professional drivers', 'Comfortable long-distance travel'],
-    image:
-      'https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder for a sedan used for city and airport travel',
+    image: auraPoster,
+    spinFrames: auraFrames,
+    brandName: 'Hyundai',
+    modelName: 'Aura',
+    // Aura frames are taller (~1.5) than Ertiga (~1.78) — crop height to match
+    spinHeightTighten: 1.22,
+    alt: 'Hyundai Aura — drag to spin 360 view',
     featured: false,
   },
   {
@@ -46,43 +54,56 @@ export const fleet = [
     features: ['Spacious luggage space', 'Clean interiors', 'Regularly maintained vehicles'],
     image: ertigaPoster,
     spinFrames: ertigaFrames,
+    brandName: 'Maruti Suzuki',
+    modelName: 'Ertiga',
     alt: 'Maruti Suzuki Ertiga — drag to spin 360 view',
     featured: false,
   },
   {
     id: 'premium-mpv',
-    category: 'Premium MPV',
+    category: 'Premium MPV · Innova',
     title: 'Everyday comfort, elevated.',
     capacity: '6–7 seats',
     idealFor: 'Family comfort, senior travellers',
     features: ['Comfortable seating', 'Clean interiors', 'Experienced professional drivers'],
-    image:
-      'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder for a premium MPV for comfortable travel',
+    image: innovaPoster,
+    spinFrames: innovaFrames,
+    brandName: 'Toyota',
+    modelName: 'Innova',
+    // Same taller studio framing as Aura — match Ertiga on-card height
+    spinHeightTighten: 1.22,
+    alt: 'Toyota Innova — drag to spin 360 view',
     featured: false,
   },
   {
     id: 'mini-bus',
-    category: 'Mini Bus',
+    category: 'Mini Bus · Traveller N',
     title: 'Medium groups, full comfort.',
-    capacity: '20–30 seats',
+    capacity: '10–17 seater',
     idealFor: 'Medium groups, shared journeys',
     features: ['Spacious luggage space', 'Regularly maintained vehicles', 'Professional drivers'],
-    image:
-      'https://images.unsplash.com/photo-1570125909232-eb263c188f7e?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder for a mini bus for medium group travel',
+    image: forceTravellerPoster,
+    spinFrames: forceTravellerFrames,
+    brandName: 'Force',
+    modelName: 'Traveller N',
+    // Same taller studio framing as Aura/Innova — match Ertiga on-card height
+    spinHeightTighten: 1.22,
+    alt: 'Force Traveller N — drag to spin 360 view',
     featured: false,
   },
   {
     id: 'bus',
-    category: 'Bus',
+    category: 'Bus · Traveller',
     title: 'Large gatherings, handled with care.',
-    capacity: '40+ seats',
+    capacity: '20+ seats',
     idealFor: 'Large events, tours, group functions',
     features: ['Group-ready capacity', 'Clean interiors', 'Experienced professional drivers'],
-    image:
-      'https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=1200&q=80',
-    alt: 'Placeholder for a bus suited to large groups and events',
+    image: forceBusPoster,
+    spinFrames: forceBusFrames,
+    brandName: 'Force',
+    modelName: 'Traveller',
+    spinHeightTighten: 1.22,
+    alt: 'Force Traveller — drag to spin 360 view',
     featured: false,
   },
 ];

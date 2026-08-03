@@ -36,7 +36,10 @@ const FleetCard = ({ vehicle, index, onEnquire }) => {
           <SpinViewer
             frames={vehicle.spinFrames}
             alt={vehicle.alt}
-            hint="Drag to spin · Ertiga 360"
+            brandName={vehicle.brandName}
+            modelName={vehicle.modelName}
+            heightTighten={vehicle.spinHeightTighten}
+            hint="Drag to spin"
           />
         ) : (
           <TiltedCard

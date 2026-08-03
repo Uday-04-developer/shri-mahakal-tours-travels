@@ -1,30 +1,55 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import gsap from 'gsap';
 import { useReducedMotion } from 'framer-motion';
 import './SpinViewer.css';
 
-const AUTO_MS = 100;
 const RESUME_DELAY_MS = 1400;
-const PIXELS_PER_FRAME = 5;
+const PIXELS_PER_FRAME = 1;
+/** First orbits (snappy), then settle into a slow continuous spin */
+const FAST_MS = 95;
+const SLOW_MS = 320;
+const INTRO_ROUNDS = 2;
+/** Share of card height reserved for the brand plate (keep in sync with CSS) */
+const PLATE_RATIO = 0.22;
+/**
+ * Zoom into the studio frame (crop empty margins).
+ * Higher = closer. Lower = more background visible.
+ */
+const SUBJECT_ZOOM = 1.2;
+/**
+ * How wide the car draws relative to the stage.
+ * 1 = full width (no side gaps) · 0.9 = small side margins · 1.05 = slightly cropped sides
+ */
+const CAR_WIDTH_FILL = 1;
 
 /**
  * Image-sequence 360 viewer.
- * Draws preloaded frames onto a canvas so src-swapping never flickers.
+ * Showroom layout: car sits high in the stage; model name anchors the floor.
+ *
+ * heightTighten — crop extra top/bottom from taller studio frames so car height
+ * matches shorter ones (e.g. Aura vs Ertiga). 1 = no extra crop.
  */
 const SpinViewer = ({
   frames = [],
   alt = '',
   hint = 'Drag to spin',
+  brandName = '',
+  modelName = '',
+  heightTighten = 1,
   className = '',
 }) => {
   const reduceMotion = useReducedMotion();
   const rootRef = useRef(null);
   const canvasRef = useRef(null);
+  const plateRef = useRef(null);
   const imagesRef = useRef([]);
   const frameIndexRef = useRef(0);
   const draggingRef = useRef(false);
   const lastXRef = useRef(0);
   const resumeTimerRef = useRef(null);
   const autoTimerRef = useRef(null);
+  const autoStepsRef = useRef(0);
+  const introDoneRef = useRef(false);
   const [ready, setReady] = useState(false);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -51,20 +76,63 @@ const SpinViewer = ({
     }
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.fillStyle = '#e8dfd2';
+
+    // Warm stage wash
+    const wash = ctx.createLinearGradient(0, 0, 0, cssH);
+    wash.addColorStop(0, '#f3ebe0');
+    wash.addColorStop(0.5, '#e8dfd2');
+    wash.addColorStop(1, '#ddd2c2');
+    ctx.fillStyle = wash;
     ctx.fillRect(0, 0, cssW, cssH);
 
-    // object-fit: contain, biased slightly low like the CSS version
-    const scale = Math.min(cssW / img.naturalWidth, cssH / img.naturalHeight);
-    const drawW = img.naturalWidth * scale;
-    const drawH = img.naturalHeight * scale;
-    const dx = (cssW - drawW) / 2;
-    const dy = (cssH - drawH) * 0.58;
+    // Stage above the typographic floor
+    const stageH = cssH * (1 - PLATE_RATIO);
+    const padTop = cssH * 0.02;
+    const availW = Math.max(1, cssW);
+    const availH = Math.max(1, stageH - padTop);
 
+    // Crop studio margins (same crop every angle = stable orbit).
+    // heightTighten shortens the source so taller frames match shorter cars.
+    const zoomY = SUBJECT_ZOOM * Math.max(1, heightTighten);
+    const srcW = img.naturalWidth / SUBJECT_ZOOM;
+    const srcH = img.naturalHeight / zoomY;
+    const sx = (img.naturalWidth - srcW) / 2;
+    const sy = (img.naturalHeight - srcH) * 0.42;
+
+    // Fill stage width — removes left/right background gaps
+    const scale = (availW / srcW) * CAR_WIDTH_FILL;
+    const drawW = srcW * scale;
+    const drawH = srcH * scale;
+    const dx = (cssW - drawW) / 2;
+    // Keep car sitting in the upper stage; clip if slightly tall
+    const dy = padTop + Math.max(0, (availH - drawH) * 0.2);
+
+    // Soft ground shadow
+    const shadowY = Math.min(stageH - 4, dy + drawH * 0.88);
+    const shadow = ctx.createRadialGradient(
+      cssW / 2,
+      shadowY,
+      2,
+      cssW / 2,
+      shadowY,
+      drawW * 0.4,
+    );
+    shadow.addColorStop(0, 'rgba(28, 25, 22, 0.16)');
+    shadow.addColorStop(1, 'rgba(28, 25, 22, 0)');
+    ctx.fillStyle = shadow;
+    ctx.beginPath();
+    ctx.ellipse(cssW / 2, shadowY, drawW * 0.36, Math.max(6, drawH * 0.045), 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 0, cssW, stageH);
+    ctx.clip();
     ctx.imageSmoothingEnabled = true;
     ctx.imageSmoothingQuality = 'high';
-    ctx.drawImage(img, dx, dy, drawW, drawH);
-  }, []);
+    ctx.drawImage(img, sx, sy, srcW, srcH, dx, dy, drawW, drawH);
+    ctx.restore();
+  }, [heightTighten]);
 
   const setFrame = useCallback(
     (next) => {
@@ -89,9 +157,24 @@ const SpinViewer = ({
   const startAuto = useCallback(() => {
     if (reduceMotion || frameCount < 2 || draggingRef.current || !ready) return;
     stopAuto();
-    autoTimerRef.current = window.setInterval(() => {
+
+    const tick = () => {
       setFrame(frameIndexRef.current + 1);
-    }, AUTO_MS);
+      autoStepsRef.current += 1;
+
+      // After 2 full orbits, switch to a slow continuous spin
+      if (
+        !introDoneRef.current &&
+        autoStepsRef.current >= frameCount * INTRO_ROUNDS
+      ) {
+        introDoneRef.current = true;
+        stopAuto();
+        autoTimerRef.current = window.setInterval(tick, SLOW_MS);
+      }
+    };
+
+    const ms = introDoneRef.current ? SLOW_MS : FAST_MS;
+    autoTimerRef.current = window.setInterval(tick, ms);
   }, [frameCount, ready, reduceMotion, setFrame, stopAuto]);
 
   const scheduleResume = useCallback(() => {
@@ -101,7 +184,6 @@ const SpinViewer = ({
     }, RESUME_DELAY_MS);
   }, [startAuto]);
 
-  // Preload every frame, decode, then paint — never auto-spin on partial cache
   useEffect(() => {
     if (frameCount === 0) return undefined;
 
@@ -133,7 +215,6 @@ const SpinViewer = ({
       imagesRef.current = images;
       frameIndexRef.current = 0;
       setReady(true);
-      // Draw after layout so canvas has size
       requestAnimationFrame(() => {
         if (!cancelled) drawFrame(0);
       });
@@ -144,7 +225,21 @@ const SpinViewer = ({
     };
   }, [frames, frameCount, drawFrame]);
 
-  // Redraw on resize so DPR / box size stay sharp
+  // Plate entrance when ready
+  useEffect(() => {
+    if (!ready || !plateRef.current) return undefined;
+    if (reduceMotion) {
+      gsap.set(plateRef.current, { opacity: 1, y: 0 });
+      return undefined;
+    }
+    gsap.fromTo(
+      plateRef.current,
+      { opacity: 0, y: 14 },
+      { opacity: 1, y: 0, duration: 0.7, ease: 'power3.out', delay: 0.12 },
+    );
+    return undefined;
+  }, [ready, reduceMotion]);
+
   useEffect(() => {
     if (!ready) return undefined;
     const root = rootRef.current;
@@ -221,6 +316,15 @@ const SpinViewer = ({
       aria-label={alt || '360 degree vehicle view'}
     >
       <canvas ref={canvasRef} className="spinViewer__canvas" aria-hidden="true" />
+
+      {brandName || modelName ? (
+        <div ref={plateRef} className="spinViewer__plate" aria-hidden="true">
+          <p className="spinViewer__eyebrow">360° view</p>
+          {brandName ? <p className="spinViewer__brand">{brandName}</p> : null}
+          {modelName ? <p className="spinViewer__name">{modelName}</p> : null}
+        </div>
+      ) : null}
+
       {!reduceMotion ? (
         <p className="spinViewer__hint" aria-hidden="true">
           {!ready ? 'Loading 360…' : isDragging ? 'Release to auto-spin' : hint}
