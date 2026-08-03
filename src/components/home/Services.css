@@ -113,14 +113,14 @@
 }
 
 .services__cta--subtle:hover {
-  /* color: var(--color-accent); */
   border-color: color-mix(in srgb, var(--color-accent) 35%, var(--color-border) 65%);
-  /* background: color-mix(in srgb, var(--color-surface) 96%, var(--color-bg-secondary) 4%); */
-  /* transform: translateY(-1px); */
-  
   background: var(--color-cta-hover);
   box-shadow: var(--shadow-soft);
+}
 
+a.planJourneyCta.services__cta {
+  width: fit-content;
+  margin-top: 0.25rem;
 }
 
 .services__cta--primary {

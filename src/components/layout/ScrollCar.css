@@ -1,0 +1,117 @@
+/* Journey scroll marker — real fleet photo on desktop progress rail */
+
+.scrollCar {
+  position: fixed;
+  top: 0;
+  right: 0.45rem;
+  z-index: 40;
+  display: flex;
+  align-items: stretch;
+  height: 100vh;
+  padding: calc(var(--nav-height) + 0.85rem) 0 1.75rem;
+  pointer-events: none;
+  background: transparent;
+  visibility: hidden;
+}
+
+.scrollCar__rail {
+  position: relative;
+  width: 3.25rem;
+  height: 100%;
+}
+
+.scrollCar__road {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1px);
+  width: 2px;
+  border-radius: var(--radius-pill);
+  background:
+    repeating-linear-gradient(
+      to bottom,
+      color-mix(in srgb, #b8975a 70%, transparent) 0 5px,
+      transparent 5px 13px
+    ),
+    color-mix(in srgb, var(--color-border) 70%, #b8975a 30%);
+  opacity: 0.55;
+}
+
+.scrollCar__roadFill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(50% - 1.5px);
+  width: 3px;
+  border-radius: var(--radius-pill);
+  background: linear-gradient(
+    to bottom,
+    #b8975a 0%,
+    #6b1e24 55%,
+    #4f151a 100%
+  );
+  box-shadow: 0 0 12px rgb(107 30 36 / 28%);
+  transform: scaleY(0);
+  transform-origin: top center;
+}
+
+.scrollCar__marker {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  will-change: top, transform;
+}
+
+.scrollCar__glow {
+  position: absolute;
+  inset: -22%;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, #b8975a 42%, transparent) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.scrollCar__badge {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1.5px solid color-mix(in srgb, #b8975a 55%, white 45%);
+  border-radius: 50%;
+  background: #2a2218;
+  box-shadow:
+    0 10px 24px rgb(28 25 22 / 16%),
+    0 0 0 3px color-mix(in srgb, #f7f4ef 88%, transparent),
+    0 1px 0 rgb(255 255 255 / 55%) inset;
+}
+
+.scrollCar__photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  /* New scrollCar.png — high-angle van; rotate so nose reads downward */
+  object-position: 50% 45%;
+  transform: scale(1.12) rotate(32deg);
+}
+
+@media (max-width: 959px) {
+  .scrollCar {
+    display: none !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scrollCar {
+    display: none !important;
+  }
+}

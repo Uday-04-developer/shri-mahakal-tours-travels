@@ -11,6 +11,16 @@
 html {
   scroll-behavior: auto;
   scroll-padding-top: calc(var(--nav-height) + 0.75rem);
+  overflow-x: clip;
+  /* Hide native scrollbar — ScrollCar is the progress cue on desktop */
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* legacy Edge */
+}
+
+html::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none; /* Chrome, Safari */
 }
 
 body {
@@ -21,6 +31,22 @@ body {
   line-height: var(--leading-normal);
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  max-width: 100%;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+  display: none;
+}
+
+#root {
+  min-height: 100vh;
+  max-width: 100%;
+  overflow-x: clip;
 }
 
 .skip-link {
@@ -74,8 +100,4 @@ button {
 :focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
-}
-
-#root {
-  min-height: 100vh;
 }

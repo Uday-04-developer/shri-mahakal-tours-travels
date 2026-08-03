@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { services } from '../../data/services';
 import TiltedCard from '../ui/TiltedCard';
+import PlanJourneyCta from '../ui/PlanJourneyCta';
 import './Services.css';
 
 const fadeUp = (reduceMotion, delay = 0) => ({
@@ -68,22 +69,22 @@ const ServiceRow = ({ service, index, isFeatured, isPrimaryCta }) => {
           {service.description}
         </motion.p>
 
-        <motion.a
-          className={`services__cta${isPrimaryCta ? ' services__cta--primary' : ' services__cta--subtle'}`}
-          href="#contact"
+        <motion.div
           variants={fadeUp(reduceMotion, 0.32)}
           initial="hidden"
           animate={isInView ? 'visible' : 'hidden'}
-          whileHover={reduceMotion ? undefined : { y: -2, scale: 1.02 }}
-          whileTap={reduceMotion ? undefined : { y: 0, scale: 0.97 }}
-          transition={
-            reduceMotion
-              ? { duration: 0 }
-              : { duration: 0.2, ease: [0.22, 1, 0.36, 1] }
-          }
         >
-          {service.cta}
-        </motion.a>
+          <PlanJourneyCta
+            className={`planJourneyCta--compact services__cta${
+              isPrimaryCta ? ' services__cta--primary' : ' services__cta--subtle'
+            }`}
+            href="#contact"
+            label={service.cta}
+            revealLabel={
+              service.cta === 'Enquire Now' ? "Let's talk" : "Let's go"
+            }
+          />
+        </motion.div>
       </div>
     </article>
   );

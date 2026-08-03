@@ -2,6 +2,7 @@ import { useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
 import { fleet, fleetTrust } from '../../data/fleet';
 import TiltedCard from '../ui/TiltedCard';
+import PlanJourneyCta from '../ui/PlanJourneyCta';
 import VehicleModal from '../fleet/VehicleModal';
 import './Fleet.css';
 
@@ -60,13 +61,12 @@ const FleetCard = ({ vehicle, index, onEnquire }) => {
           {vehicle.idealFor}
         </p>
         <div className="fleet__actions">
-          <button
-            type="button"
-            className="fleet__enquire"
+          <PlanJourneyCta
+            className="planJourneyCta--compact fleet__enquire"
+            label="Enquire Now"
+            revealLabel="Let's talk"
             onClick={() => onEnquire?.(vehicle)}
-          >
-            Enquire Now
-          </button>
+          />
         </div>
       </motion.div>
     </article>
@@ -160,13 +160,12 @@ const Fleet = () => {
             ))}
           </ul>
           <div className="fleet__actions fleet__actions--featured">
-            <button
-              type="button"
-              className="fleet__enquire fleet__enquire--featured"
+            <PlanJourneyCta
+              className="planJourneyCta--compact fleet__enquire fleet__enquire--featured"
+              label="Enquire Now"
+              revealLabel="Let's talk"
               onClick={() => openModalFor(featured)}
-            >
-              Enquire Now
-            </button>
+            />
           </div>
         </motion.div>
       </div>

@@ -2,6 +2,7 @@
   padding: var(--section-space) 0;
   color: var(--color-text);
   background: #f7f4ef;
+  overflow: hidden;
 }
 
 .stories__intro {
