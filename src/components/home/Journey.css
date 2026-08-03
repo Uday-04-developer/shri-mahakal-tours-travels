@@ -3,6 +3,7 @@
   padding: var(--section-space) 0 clamp(6rem, 14vw, 10rem);
   color: var(--color-text);
   background: var(--color-bg);
+  overflow-x: clip;
 }
 
 .journey__intro {

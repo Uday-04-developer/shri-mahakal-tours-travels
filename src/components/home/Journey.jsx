@@ -9,6 +9,7 @@ import {
 } from 'framer-motion';
 import { journey } from '../../data/journey';
 import TiltedCard from '../ui/TiltedCard';
+import CurvedLoop from '../ui/CurvedLoop';
 import './Journey.css';
 
 const fadeUp = (reduceMotion, delay = 0) => ({
@@ -102,6 +103,17 @@ const Journey = () => {
       id="journey"
       aria-labelledby="journey-heading"
     >
+      <div className="journey__curvedLoop">
+        <CurvedLoop
+        marqueeText="Welcome ✦ To ✦ Shri Mahakal Tours & Travels ✦ Where Every Journey Becomes A Memory ✦ Since 2004 ✦ "
+          speed={2}
+          curveAmount={140}
+          direction="left"
+          interactive
+          className="journey__curvedText"
+        />
+      </div>
+
       <div className="journey__intro">
         <h2 id="journey-heading" className="journey__eyebrow">
           Our Journey

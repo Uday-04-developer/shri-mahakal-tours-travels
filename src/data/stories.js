@@ -5,6 +5,7 @@ import omkareshwarImage from '../assets/pilgrimage/omkareshwar.jpg';
 import rammandirImage from '../assets/pilgrimage/rammandir.png';
 import vaishnodeviImage from '../assets/pilgrimage/vaishnodevi.jpg';
 import varanasiImage from '../assets/pilgrimage/varanasi.jpg';
+import amarnathImage from '../assets/pilgrimage/amarnath.jpeg'
 
 // Destination memories — local brand assets where available
 export const storiesSection = {
@@ -84,7 +85,7 @@ export const storyCards = [
     id: 'amarnath',
     name: 'Amarnath',
     image:
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=80',
+      amarnathImage,
     alt: 'Snow-capped Himalayan peaks on a pilgrimage route',
     rotate: -6,
     x: '28%',

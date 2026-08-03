@@ -1,0 +1,34 @@
+.circular-text {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border-radius: 50%;
+  color: #6b1e24;
+  font-family: var(--font-body, 'Manrope', sans-serif);
+  font-weight: 750;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  cursor: inherit;
+  transform-origin: 50% 50%;
+  -webkit-transform-origin: 50% 50%;
+  pointer-events: none;
+  user-select: none;
+}
+
+.circular-text span {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  display: inline-block;
+  width: 0.7em;
+  height: 1em;
+  margin-left: -0.35em;
+  margin-top: -0.5em;
+  color: inherit;
+  font-size: inherit;
+  line-height: 1;
+  transform-origin: center center;
+  transition: color 0.35s ease;
+}

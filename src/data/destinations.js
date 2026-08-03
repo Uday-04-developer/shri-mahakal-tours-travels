@@ -3,6 +3,16 @@ import badrinathImage from '../assets/pilgrimage/badrinath.png';
 import vaishnodeviImage from '../assets/pilgrimage/vaishnodevi.jpg';
 import ayodhyaImage from '../assets/pilgrimage/rammandir.png';
 import varanasiImage from '../assets/pilgrimage/varanasi.jpg';
+import tirupati from '../assets/images/tirupati.jpeg';
+import rameshwaram from '../assets/images/rameshwaram.jpeg';
+import jaganathpuri from '../assets/images/jaganathpuri.jpeg';
+import goa from '../assets/images/goa.jpeg';
+import lonavala from '../assets/images/lonavala.jpeg';
+import ooty from '../assets/images/ooty.jpeg';
+import pachmarhi from '../assets/images/pachmarhi.jpeg';
+import jaipur from '../assets/images/jaipur.jpeg';
+import manali from '../assets/images/manali.jpeg';
+
 
 export const destinationsSection = {
   eyebrow: 'Across India',
@@ -135,7 +145,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1582510003544-4d00b7f74220?auto=format&fit=crop&w=1600&q=80',
+      tirupati,
     alt: 'Temple complex on the hills near Tirupati',
     description:
       'Ideal for multi-generation family pilgrimages. A dedicated outstation cab helps you manage Tirumala entry timings, keep ritual clothing safe, and navigate the steep ghat roads together.',
@@ -164,7 +174,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'wide',
     image:
-      'https://images.unsplash.com/photo-1582972236019-ea4af5ffe587?auto=format&fit=crop&w=1600&q=80',
+      rameshwaram,
     alt: 'Coastal temple town approach toward Rameswaram',
     description:
       'Built for extended family road trips and spiritual journeys. Skip multiple train transfers with heavy bags, pause at Pamban Bridge for photographs, and continue straight to the holy bathing tanks.',
@@ -193,7 +203,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1706790720327-d9fc1f0a0f1d?auto=format&fit=crop&w=1600&q=80',
+      jaganathpuri,
     alt: 'Temple town and shoreline atmosphere in Puri',
     description:
       'Combine a family religious trip with a beach holiday. A direct eastern highway route from Central India lets groups move from the holy temple grounds to the ocean breeze without stress.',
@@ -218,7 +228,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1512343879784-a96011150541?auto=format&fit=crop&w=1600&q=80',
+      goa,
     alt: 'Palm-lined beach coastline in Goa',
     description:
       'Coastal air, easy evenings, and highway comfort — a leisure road trip planned around rest stops, luggage space, and flexible pacing.',
@@ -245,7 +255,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1595815771614-ade9d652a65d?auto=format&fit=crop&w=1600&q=80',
+      lonavala,
     alt: 'Misty hills and valley views near Lonavala',
     description:
       'A favourite Maharashtra hill escape for families and friends — cooler weather, waterfall stops, and an easy highway pace from Central India toward the Western Ghats.',
@@ -270,7 +280,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'wide',
     image:
-      'https://images.unsplash.com/photo-1506905925346-21bda4d32df4?auto=format&fit=crop&w=1600&q=80',
+    ooty,
     alt: 'Misty mountain valleys suited to an Ooty hill journey',
     description:
       'Nilgiri tea gardens, cool mist, and scenic mountain roads — a southern hill-station journey planned with overnight breaks so the long route from Central India stays comfortable.',
@@ -295,7 +305,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1626621341517-bbf3d9990a23?auto=format&fit=crop&w=1600&q=80',
+      manali,
     alt: 'Snow-capped mountains near Manali',
     description:
       'A mountain escape with sweeping valleys and cool air — scheduled with overnight breaks so the climb into Himachal feels steady and safe.',
@@ -322,7 +332,7 @@ export const destinations = [
     fromLabel: 'From Bhopal',
     span: 'medium',
     image:
-      'https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1600&q=80',
+      pachmarhi,
     alt: 'Forest-covered Satpura hills around Pachmarhi',
     description:
       'Central India’s premier hill station — ideal for budget-friendly weekend getaways. A personal cab makes Satpura mountain roads and secluded waterfalls easy to reach.',
@@ -339,8 +349,7 @@ export const destinations = [
     category: 'Heritage',
     fromLabel: 'From Bhopal',
     span: 'wide',
-    image:
-      'https://images.unsplash.com/photo-1477587458883-47145ed94245?auto=format&fit=crop&w=1600&q=80',
+    image:jaipur,
     alt: 'Historic palace architecture in Jaipur',
     description:
       'Pink City forts, markets, and royal streets — a heritage road trip that pairs well with family travel and comfortable day-to-day pacing.',

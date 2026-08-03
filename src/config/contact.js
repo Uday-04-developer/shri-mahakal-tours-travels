@@ -46,6 +46,13 @@ export const CONTACT = {
     line3: 'Madhya Pradesh',
     postalCode: '466001',
   },
+  /** Google Maps short link — opens directions in a new tab */
+  mapsUrl: 'https://maps.app.goo.gl/Uungs5cgnxctBfjK9',
+  /** Approximate office pin for the footer map preview */
+  mapsCoords: {
+    lat: 23.2004,
+    lng: 77.0878,
+  },
   instagram: {
     label: 'Instagram',
     url: 'https://www.instagram.com/mahakal_tour_and_travel_sehore',

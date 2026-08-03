@@ -1,0 +1,46 @@
+.curved-loop-jacket {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: clamp(6.5rem, 16vw, 10rem);
+  padding: clamp(0.5rem, 2vw, 1.25rem) 0;
+  touch-action: pan-y;
+}
+
+.curved-loop-svg {
+  display: block;
+  overflow: visible;
+  width: 100%;
+  aspect-ratio: 100 / 12;
+  color: var(--color-accent, #6b1e24);
+  fill: currentColor;
+  font-family: var(--font-display, Georgia, serif);
+  font-size: clamp(2.4rem, 6.5vw, 5.25rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1;
+  letter-spacing: -0.02em;
+  text-transform: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -moz-user-select: none;
+}
+
+.curved-loop-svg text {
+  fill: currentColor;
+}
+
+.journey__curvedLoop {
+  width: min(100%, 74rem);
+  margin: 0 auto clamp(0.5rem, 2vw, 1.25rem);
+  color: color-mix(in srgb, #6b1e24 88%, #b8975a 12%);
+}
+
+.journey__curvedLoop .curved-loop-jacket {
+  min-height: clamp(5.5rem, 14vw, 8.5rem);
+}
+
+.journey__curvedLoop .curved-loop-svg {
+  font-size: clamp(1.85rem, 5vw, 3.75rem);
+}

@@ -4,6 +4,7 @@ import {
   footerBrand,
   footerQuickLinks,
 } from '../../data/footer';
+import FooterMap from './FooterMap';
 import './Footer.css';
 
 const prefersReducedMotion = () =>
@@ -89,6 +90,7 @@ const Footer = () => {
                   <br />
                   {address.postalCode}
                 </address>
+                <FooterMap />
               </li>
             </ul>
           </div>
