@@ -6,7 +6,7 @@ import './SpinViewer.css';
 const RESUME_DELAY_MS = 1400;
 const PIXELS_PER_FRAME = 1;
 /** First orbits (snappy), then settle into a slow continuous spin */
-const FAST_MS = 95;
+const FAST_MS = 140;
 const SLOW_MS = 320;
 const INTRO_ROUNDS = 2;
 /** Share of card height reserved for the brand plate (keep in sync with CSS) */
