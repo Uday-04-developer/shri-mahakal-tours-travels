@@ -43,6 +43,10 @@
   line-height: 1.7;
 }
 
+.destinations__more {
+  margin: 1.1rem 0 0;
+}
+
 .destinations__hint {
   margin: 1.1rem 0 0;
   color: var(--color-accent);

@@ -1,5 +1,7 @@
 import { useRef } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { Link } from 'react-router-dom';
+import { LuArrowUpRight } from 'react-icons/lu';
 import { services } from '../../data/services';
 import TiltedCard from '../ui/TiltedCard';
 import PlanJourneyCta from '../ui/PlanJourneyCta';
@@ -109,6 +111,12 @@ const Services = () => {
         <h2 id="services-heading" className="services__heading">
           Ways we travel together.
         </h2>
+        <p className="services__more">
+          <Link className="quietLink" to="/services">
+            Explore services
+            <LuArrowUpRight aria-hidden="true" />
+          </Link>
+        </p>
       </motion.div>
 
       <div className="services__list">

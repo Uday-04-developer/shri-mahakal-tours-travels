@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { LuArrowUpRight } from 'react-icons/lu';
+import { Link } from 'react-router-dom';
 import { destinations, destinationsSection } from '../../data/destinations';
 import { fleet } from '../../data/fleet';
 import DestinationModal from '../ui/DestinationModal';
@@ -24,7 +25,6 @@ const DRAG_CLICK_THRESHOLD = 8;
 const DestinationCard = ({
   destination,
   selectedId,
-  reduceMotion,
   onOpen,
   duplicate = false,
 }) => (
@@ -36,25 +36,14 @@ const DestinationCard = ({
     onClick={() => onOpen(destination)}
     tabIndex={duplicate ? -1 : undefined}
     aria-hidden={duplicate ? true : undefined}
-    layoutId={
-      reduceMotion || duplicate
-        ? undefined
-        : `destination-card-${destination.id}`
-    }
   >
-    <motion.div
-      className="destinations__media"
-      layoutId={
-        reduceMotion || duplicate
-          ? undefined
-          : `destination-image-${destination.id}`
-      }
-    >
+    <motion.div className="destinations__media">
       <img
         className="destinations__image"
         src={destination.image}
         alt={duplicate ? '' : destination.alt}
         loading="lazy"
+        decoding="async"
         draggable={false}
       />
     </motion.div>
@@ -81,6 +70,7 @@ const Destinations = () => {
   const eyebrowRef = useRef(null);
   const headingRef = useRef(null);
   const leadRef = useRef(null);
+  const moreRef = useRef(null);
   const hintRef = useRef(null);
   const stripRef = useRef(null);
   const trackRef = useRef(null);
@@ -194,6 +184,16 @@ const Destinations = () => {
           '-=0.45',
         )
         .from(
+          moreRef.current,
+          {
+            y: 14,
+            opacity: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+          },
+          '-=0.4',
+        )
+        .from(
           hintRef.current,
           {
             y: 14,
@@ -234,20 +234,34 @@ const Destinations = () => {
     const images = track.querySelectorAll('img');
     let cancelled = false;
 
-    const startEngine = () => {
+    const stripVisibleRef = { current: true };
+
+    const tick = () => {
+      if (!stripVisibleRef.current || pausedRef.current || draggingRef.current) {
+        return;
+      }
+      // deltaRatio(60) ≈ 1 at 60fps → move DRIFT_PX_PER_SEC pixels each second
+      const dt = gsap.ticker.deltaRatio(60);
+      applyX(xPosRef.current - (DRIFT_PX_PER_SEC / 60) * dt);
+    };
+
+    const attachTicker = () => {
       if (cancelled || tickerFnRef.current) return;
-      measureLoop();
-      applyX(xPosRef.current);
-
-      const tick = () => {
-        if (pausedRef.current || draggingRef.current) return;
-        // deltaRatio(60) ≈ 1 at 60fps → move DRIFT_PX_PER_SEC pixels each second
-        const dt = gsap.ticker.deltaRatio(60);
-        applyX(xPosRef.current - (DRIFT_PX_PER_SEC / 60) * dt);
-      };
-
       tickerFnRef.current = tick;
       gsap.ticker.add(tick);
+    };
+
+    const detachTicker = () => {
+      if (!tickerFnRef.current) return;
+      gsap.ticker.remove(tickerFnRef.current);
+      tickerFnRef.current = null;
+    };
+
+    const startEngine = () => {
+      if (cancelled) return;
+      measureLoop();
+      applyX(xPosRef.current);
+      if (stripVisibleRef.current) attachTicker();
     };
 
     // Measure after images load so loop width is accurate
@@ -281,10 +295,23 @@ const Destinations = () => {
     };
     window.addEventListener('resize', onResize);
 
+    const io =
+      typeof IntersectionObserver === 'undefined'
+        ? null
+        : new IntersectionObserver(
+            ([entry]) => {
+              stripVisibleRef.current = entry.isIntersecting;
+              if (entry.isIntersecting) attachTicker();
+              else detachTicker();
+            },
+            { rootMargin: '160px 0px', threshold: 0 },
+          );
+    io?.observe(strip);
+
     return () => {
       cancelled = true;
-      if (tickerFnRef.current) gsap.ticker.remove(tickerFnRef.current);
-      tickerFnRef.current = null;
+      detachTicker();
+      io?.disconnect();
       window.removeEventListener('resize', onResize);
     };
   }, [useStrip, reduceMotion, measureLoop, applyX]);
@@ -446,6 +473,12 @@ const Destinations = () => {
         <p ref={leadRef} className="destinations__lead">
           {destinationsSection.description}
         </p>
+        <p ref={moreRef} className="destinations__more">
+          <Link className="quietLink" to="/destinations">
+            Browse destinations
+            <LuArrowUpRight aria-hidden="true" />
+          </Link>
+        </p>
         {useStrip && !reduceMotion ? (
           <p ref={hintRef} className="destinations__hint">
             Slide to browse packages · click one to open
@@ -474,7 +507,6 @@ const Destinations = () => {
                 key={`${item.id}-${duplicate ? 'dup' : 'main'}-${index}`}
                 destination={item}
                 selectedId={selected?.id}
-                reduceMotion={reduceMotion}
                 onOpen={openDestination}
                 duplicate={duplicate}
               />
@@ -488,7 +520,6 @@ const Destinations = () => {
               key={destination.id}
               destination={destination}
               selectedId={selected?.id}
-              reduceMotion={reduceMotion}
               onOpen={openDestination}
             />
           ))}

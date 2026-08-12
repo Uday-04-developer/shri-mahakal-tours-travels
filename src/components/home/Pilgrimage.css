@@ -36,6 +36,14 @@
   line-height: 1.7;
 }
 
+.pilgrimage__more {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1.15rem 1.75rem;
+  margin: 1.15rem 0 0;
+}
+
 .pilgrimage__timeline {
   position: relative;
   width: min(100% - 3rem, 74rem);

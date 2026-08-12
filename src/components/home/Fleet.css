@@ -113,6 +113,28 @@
   font-weight: 650;
 }
 
+.fleet__rate {
+  display: grid;
+  gap: 0.2rem;
+  margin: 0.15rem 0 0;
+}
+
+.fleet__rateValue {
+  font-family: var(--font-display);
+  font-size: clamp(1.15rem, 2vw, 1.35rem);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+  color: var(--color-text);
+}
+
+.fleet__rateNote {
+  color: var(--color-text-muted);
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+}
+
 .fleet__features {
   display: flex;
   flex-wrap: wrap;
@@ -250,7 +272,7 @@
 
 .fleet__copy {
   display: grid;
-  grid-template-rows: auto auto auto 1fr auto;
+  grid-template-rows: auto auto auto auto 1fr auto;
   gap: 0.5rem;
   min-height: 0;
 }

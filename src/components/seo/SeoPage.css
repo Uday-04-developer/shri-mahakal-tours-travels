@@ -1,0 +1,232 @@
+.seoPage {
+  padding: calc(var(--nav-height) + 2.5rem) 0 0;
+  color: var(--color-text);
+  background: var(--color-bg);
+}
+
+.seoPage__hero,
+.seoPage__body,
+.seoPage__book {
+  width: min(100% - 3rem, 46rem);
+  margin-inline: auto;
+}
+
+.seoPage__hero {
+  padding-bottom: 2.5rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.seoPage__crumbs ol {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  list-style: none;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.seoPage__crumbs li:not(:last-child)::after {
+  content: '/';
+  margin-left: 0.5rem;
+  color: var(--color-border);
+}
+
+.seoPage__crumbs a {
+  color: var(--color-text-muted);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.seoPage__crumbs a:hover {
+  color: var(--color-accent);
+}
+
+.seoPage__eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 650;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.seoPage__hero h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.35rem);
+  font-weight: 500;
+  line-height: 1.12;
+  letter-spacing: var(--tracking-tight);
+}
+
+.seoPage__intro {
+  margin: 1.15rem 0 0;
+  color: var(--color-text-muted);
+  font-size: clamp(1.02rem, 1.8vw, 1.15rem);
+  line-height: 1.7;
+}
+
+.seoPage__body {
+  display: grid;
+  gap: 2.75rem;
+  padding: 2.75rem 0 3.5rem;
+}
+
+.seoPage__section h2 {
+  margin: 0 0 1rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.6vw, 1.85rem);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+}
+
+.seoPage__section p,
+.seoPage__section li,
+.seoPage__faq dd {
+  color: var(--color-text);
+  font-size: 1.02rem;
+  line-height: 1.75;
+}
+
+.seoPage__section p + p,
+.seoPage__section p + ul,
+.seoPage__section p + ol,
+.seoPage__section ul + p,
+.seoPage__section ol + p {
+  margin-top: 1rem;
+}
+
+.seoPage__section ul,
+.seoPage__section ol {
+  margin: 0.85rem 0 0;
+  padding-left: 1.2rem;
+}
+
+.seoPage__section ul {
+  list-style: disc;
+}
+
+.seoPage__section ol {
+  list-style: decimal;
+}
+
+.seoPage__section li + li {
+  margin-top: 0.45rem;
+}
+
+.seoPage__section a,
+.seoPage__links a {
+  color: var(--color-accent);
+  text-decoration: underline;
+  text-underline-offset: 0.16em;
+}
+
+.seoPage__section a:hover,
+.seoPage__links a:hover {
+  color: var(--color-cta-hover);
+}
+
+.seoPage__faq {
+  display: grid;
+  gap: 1.25rem;
+  margin: 0;
+}
+
+.seoPage__faqItem {
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.seoPage__faq dt {
+  margin: 0 0 0.4rem;
+  font-weight: 650;
+}
+
+.seoPage__faq dd {
+  margin: 0;
+  color: var(--color-text-muted);
+}
+
+.seoPage__links {
+  display: grid;
+  gap: 0.7rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.seoPage__book {
+  margin-bottom: 4.5rem;
+  padding: 1.75rem 1.5rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.seoPage__book h2 {
+  margin: 0 0 0.65rem;
+  font-family: var(--font-display);
+  font-size: 1.55rem;
+  font-weight: 500;
+}
+
+.seoPage__book p {
+  margin: 0 0 1.25rem;
+  color: var(--color-text-muted);
+  line-height: 1.7;
+}
+
+.seoPage__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.seoPage__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.9rem;
+  padding: 0.7rem 1.2rem;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 650;
+}
+
+.seoPage__btn--primary {
+  background: var(--color-cta-bg);
+  color: var(--color-cta-text);
+}
+
+.seoPage__btn--primary:hover {
+  background: var(--color-cta-hover);
+}
+
+.seoPage__btn--secondary {
+  border-color: var(--color-cta-bg);
+  color: var(--color-cta-bg);
+}
+
+.seoPage__btn--ghost {
+  border-color: var(--color-border);
+  color: var(--color-text);
+}
+
+@media (max-width: 640px) {
+  .seoPage__hero,
+  .seoPage__body,
+  .seoPage__book {
+    width: min(100% - 2rem, 46rem);
+  }
+
+  .seoPage__actions {
+    flex-direction: column;
+  }
+
+  .seoPage__btn {
+    width: 100%;
+  }
+}

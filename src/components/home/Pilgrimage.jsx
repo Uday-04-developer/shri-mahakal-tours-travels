@@ -14,6 +14,8 @@ import {
   pilgrimageStops,
 } from '../../data/pilgrimage';
 import TiltedCard from '../ui/TiltedCard';
+import { Link } from 'react-router-dom';
+import { LuArrowUpRight } from 'react-icons/lu';
 import './Pilgrimage.css';
 
 const fadeUp = (reduceMotion, delay = 0) => ({
@@ -196,6 +198,16 @@ const Pilgrimage = () => {
           {pilgrimageIntro.title}
         </h2>
         <p className="pilgrimage__lead">{pilgrimageIntro.description}</p>
+        <p className="pilgrimage__more">
+          <Link className="quietLink" to="/destinations/ujjain">
+            Ujjain
+            <LuArrowUpRight aria-hidden="true" />
+          </Link>
+          <Link className="quietLink" to="/destinations/omkareshwar">
+            Omkareshwar
+            <LuArrowUpRight aria-hidden="true" />
+          </Link>
+        </p>
       </motion.div>
 
       <div className="pilgrimage__timeline">

@@ -101,3 +101,25 @@ button {
   outline: 2px solid var(--color-focus);
   outline-offset: 4px;
 }
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: var(--color-text);
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.quietLink svg {
+  width: 0.95rem;
+  height: 0.95rem;
+  color: var(--color-highlight);
+}
+
+.quietLink:hover {
+  color: var(--color-accent);
+}

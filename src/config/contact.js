@@ -29,7 +29,7 @@ const split = rawNumbers
 
 export const WHATSAPP_NUMBERS = split.map(normalizeToWaNumber).filter(Boolean);
 
-const fallbackWhatsApp = '916264648711';
+const fallbackWhatsApp = '919713454546';
 
 export const CONTACT = {
   whatsapp: normalizeToWaNumber(
@@ -37,9 +37,10 @@ export const CONTACT = {
       import.meta.env.VITE_WHATSAPP_NUMBERS?.split(',')[0]?.trim() ??
       fallbackWhatsApp
   ),
+  whatsappDisplay: '+91 97134 54546',
   phoneDisplay: '9039312210',
   phoneTel: '9039312210',
-  email: 'hello@shrimahakaltours.com',
+  email: 'mahakaltourandtravels4@gmail.com',
   address: {
     line1: 'Opposite to Sehore Bus Stand',
     line2: 'Sehore',
@@ -64,8 +65,7 @@ export const getPrimaryWhatsAppNumber = () =>
     WHATSAPP_NUMBERS[0] || CONTACT.whatsapp || fallbackWhatsApp
   );
 
-export const getBookingWhatsAppNumber = () =>
-  getPrimaryWhatsAppNumber() || normalizeToWaNumber(CONTACT.phoneTel);
+export const getBookingWhatsAppNumber = () => getPrimaryWhatsAppNumber();
 
 export const getBookingWhatsAppUrl = (message = '') => {
   const number = getBookingWhatsAppNumber();

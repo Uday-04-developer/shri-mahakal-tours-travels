@@ -116,17 +116,29 @@ const VehicleModal = ({ isOpen, vehicle, onClose }) => {
           </div>
 
           <div className="vehicleModal__pricing" aria-label="Pricing notes">
-            <p className="vehicleModal__pricingTitle">Transparent Pricing</p>
-            <p className="vehicleModal__pricingLine">
-              Every journey is different.
+            <p className="vehicleModal__pricingTitle">
+              {vehicle.rate ? 'Indicative rate' : 'Transparent Pricing'}
             </p>
-            <p className="vehicleModal__pricingLine">Your quotation is prepared based on:</p>
-            <ul className="vehicleModal__pricingList">
-              <li>Route</li>
-              <li>Vehicle</li>
-              <li>Travel Dates</li>
-              <li>Journey Type</li>
-            </ul>
+            {vehicle.rate ? (
+              <>
+                <p className="vehicleModal__rate">{vehicle.rate.label}</p>
+                <p className="vehicleModal__pricingLine">{vehicle.rate.note}.</p>
+                <p className="vehicleModal__pricingLine">
+                  Final quotation still depends on route, dates, and journey type.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="vehicleModal__pricingLine">Every journey is different.</p>
+                <p className="vehicleModal__pricingLine">Your quotation is prepared based on:</p>
+                <ul className="vehicleModal__pricingList">
+                  <li>Route</li>
+                  <li>Vehicle</li>
+                  <li>Travel Dates</li>
+                  <li>Journey Type</li>
+                </ul>
+              </>
+            )}
           </div>
 
           <EnquiryForm vehicle={vehicle} onRequestClose={onClose} />

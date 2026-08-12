@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useRef, useState } from 'react';
 import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { LuHand } from 'react-icons/lu';
 import {
   DraggableCardBody,
   DraggableCardContainer,
@@ -37,6 +38,7 @@ const Stories = () => {
   const [distances, setDistances] = useState(() =>
     Object.fromEntries(storyCards.map((card) => [card.id, 0])),
   );
+  const [hasDragged, setHasDragged] = useState(false);
 
   const showReveal = useMemo(() => {
     if (reduceMotion) return true;
@@ -56,12 +58,13 @@ const Stories = () => {
   }, []);
 
   const handleDistanceChange = useCallback((id, distance) => {
+    if (!hasDragged && distance >= 28) setHasDragged(true);
     const rounded = Math.round(distance);
     setDistances((prev) => {
       if (prev[id] === rounded) return prev;
       return { ...prev, [id]: rounded };
     });
-  }, []);
+  }, [hasDragged]);
 
   return (
     <section className="stories" id="stories" aria-labelledby="stories-heading">
@@ -131,6 +134,7 @@ const Stories = () => {
                   src={card.image}
                   alt={card.alt}
                   loading="lazy"
+                  decoding="async"
                   draggable={false}
                 />
                 <div className="stories__caption">
@@ -140,6 +144,15 @@ const Stories = () => {
             </li>
           ))}
         </ul>
+
+        {!reduceMotion && !hasDragged ? (
+          <div className="stories__dragCue" aria-hidden="true">
+            <span className="stories__dragCueHand">
+              <LuHand />
+            </span>
+            <p className="stories__dragCueText">Drag a card</p>
+          </div>
+        ) : null}
       </DraggableCardContainer>
     </section>
   );

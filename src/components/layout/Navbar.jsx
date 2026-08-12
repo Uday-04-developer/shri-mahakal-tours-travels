@@ -1,14 +1,14 @@
 import { useEffect, useRef, useState } from 'react';
 import { animate } from 'framer-motion';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import './Navbar.css';
 
 const NAV_ITEMS = [
-  { label: 'Home', target: 'home' },
-  { label: 'Our Journey', target: 'journey' },
-  { label: 'Services', target: 'services' },
-  { label: 'Fleet', target: 'fleet' },
-  { label: 'Pilgrimage', target: 'pilgrimage' },
-  { label: 'Contact', target: 'contact' },
+  { label: 'Home', to: '/', section: 'home' },
+  { label: 'Services', to: '/services', section: 'services' },
+  { label: 'Destinations', to: '/destinations', section: 'destinations' },
+  { label: 'Fleet', to: '/#fleet', section: 'fleet' },
+  { label: 'Contact', to: '/contact', section: 'contact' },
 ];
 
 const prefersReducedMotion = () =>
@@ -16,6 +16,8 @@ const prefersReducedMotion = () =>
   window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const Navbar = () => {
+  const location = useLocation();
+  const navigate = useNavigate();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
@@ -26,18 +28,31 @@ const Navbar = () => {
   const spotlightX = useRef(0);
   const ambienceX = useRef(0);
 
+  const currentNavKey = (() => {
+    if (location.pathname === '/') return activeSection;
+    const match = NAV_ITEMS.find((item) => {
+      if (item.to === '/' || item.to.startsWith('/#')) return false;
+      return location.pathname === item.to || location.pathname.startsWith(`${item.to}/`);
+    });
+    return match?.section ?? '';
+  })();
+
   const activeIndex = Math.max(
     0,
-    NAV_ITEMS.findIndex((item) => item.target === activeSection),
+    NAV_ITEMS.findIndex((item) => item.section === currentNavKey),
   );
 
   useEffect(() => {
     const updateNavigation = () => {
       setIsScrolled(window.scrollY >= 80);
 
-      const sectionOffsets = NAV_ITEMS.map(({ target }) => {
-        const section = document.getElementById(target);
-        return section ? { target, top: section.offsetTop } : null;
+      if (location.pathname !== '/') {
+        return;
+      }
+
+      const sectionOffsets = NAV_ITEMS.map(({ section }) => {
+        const node = document.getElementById(section);
+        return node ? { target: section, top: node.offsetTop } : null;
       }).filter(Boolean);
 
       const currentPosition = window.scrollY + 160;
@@ -56,7 +71,7 @@ const Navbar = () => {
     window.addEventListener('scroll', updateNavigation, { passive: true });
 
     return () => window.removeEventListener('scroll', updateNavigation);
-  }, []);
+  }, [location.pathname]);
 
   useEffect(() => {
     if (!isMenuOpen) {
@@ -191,21 +206,38 @@ const Navbar = () => {
     return () => controls.stop();
   }, [activeIndex, isScrolled]);
 
-  const scrollToSection = (event, target) => {
-    event.preventDefault();
+  const scrollToSection = (target) => {
     const section = document.getElementById(target);
+    if (!section) return;
 
-    if (section) {
-      section.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'start',
-      });
-      window.history.replaceState(null, '', `#${target}`);
-      setActiveSection(target);
+    section.scrollIntoView({
+      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+      block: 'start',
+    });
+    window.history.replaceState(null, '', target === 'home' ? '/' : `#${target}`);
+    setActiveSection(target);
+  };
+
+  const handleNavClick = (event, item) => {
+    setIsMenuOpen(false);
+
+    if (item.to.startsWith('/#')) {
+      event.preventDefault();
+      if (location.pathname === '/') {
+        scrollToSection(item.section);
+      } else {
+        navigate(item.to);
+      }
+      return;
     }
 
-    setIsMenuOpen(false);
+    if (item.to === '/' && location.pathname === '/') {
+      event.preventDefault();
+      scrollToSection('home');
+    }
   };
+
+  const isItemActive = (item) => item.section === currentNavKey;
 
   return (
     <header
@@ -214,17 +246,20 @@ const Navbar = () => {
       }`}
     >
       <div className="navbar__container">
-        <a
+        <Link
           className="navbar__brand"
-          href="#home"
+          to="/"
           aria-label="Shri Mahakal Tours and Travels home"
-          onClick={(event) => scrollToSection(event, 'home')}
+          onClick={(event) => handleNavClick(event, NAV_ITEMS[0])}
         >
-          <span className="navbar__logo" aria-hidden="true">
-            SM
-          </span>
-          <span className="navbar__brand-name">Shri Mahakal Tours &amp; Travels</span>
-        </a>
+          <img
+            className="navbar__logo"
+            src="/logo.svg"
+            alt=""
+            width="620"
+            height="100"
+          />
+        </Link>
 
         <nav
           ref={spotlightNavRef}
@@ -236,17 +271,17 @@ const Navbar = () => {
           }}
         >
           <ul className="navbar__links">
-            {NAV_ITEMS.map(({ label, target }, index) => (
-              <li key={target}>
-                <a
-                  className={`navbar__link${activeSection === target ? ' navbar__link--active' : ''}`}
-                  href={`#${target}`}
+            {NAV_ITEMS.map((item, index) => (
+              <li key={item.to}>
+                <Link
+                  className={`navbar__link${isItemActive(item) ? ' navbar__link--active' : ''}`}
+                  to={item.to}
                   data-index={index}
-                  aria-current={activeSection === target ? 'page' : undefined}
-                  onClick={(event) => scrollToSection(event, target)}
+                  aria-current={isItemActive(item) ? 'page' : undefined}
+                  onClick={(event) => handleNavClick(event, item)}
                 >
-                  {label}
-                </a>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
@@ -254,13 +289,9 @@ const Navbar = () => {
           <span className="navbar__ambience" aria-hidden="true" />
         </nav>
 
-        <a
-          className="navbar__cta"
-          href="#contact"
-          onClick={(event) => scrollToSection(event, 'contact')}
-        >
+        <Link className="navbar__cta" to="/contact" onClick={() => setIsMenuOpen(false)}>
           Book Now
-        </a>
+        </Link>
 
         <button
           ref={menuButtonRef}
@@ -302,28 +333,28 @@ const Navbar = () => {
 
         <nav aria-label="Mobile navigation">
           <ul className="navbar__mobile-links">
-            {NAV_ITEMS.map(({ label, target }) => (
-              <li key={target}>
-                <a
-                  className={`navbar__link${activeSection === target ? ' navbar__link--active' : ''}`}
-                  href={`#${target}`}
-                  aria-current={activeSection === target ? 'page' : undefined}
-                  onClick={(event) => scrollToSection(event, target)}
+            {NAV_ITEMS.map((item) => (
+              <li key={item.to}>
+                <Link
+                  className={`navbar__link${isItemActive(item) ? ' navbar__link--active' : ''}`}
+                  to={item.to}
+                  aria-current={isItemActive(item) ? 'page' : undefined}
+                  onClick={(event) => handleNavClick(event, item)}
                 >
-                  {label}
-                </a>
+                  {item.label}
+                </Link>
               </li>
             ))}
           </ul>
         </nav>
 
-        <a
+        <Link
           className="navbar__mobile-cta"
-          href="#contact"
-          onClick={(event) => scrollToSection(event, 'contact')}
+          to="/contact"
+          onClick={() => setIsMenuOpen(false)}
         >
           Book Now
-        </a>
+        </Link>
       </div>
     </header>
   );

@@ -1,12 +1,16 @@
 // Our Journey — cinematic story milestones (edit here, not in JSX)
+
+import maruti800Image from '../assets/timeline/journey_vehicals/optimized/maruti800.webp';
+import indigo_eCS from '../assets/timeline/journey_vehicals/optimized/indigo_eCS.webp';
+import vehicals from '../assets/timeline/journey_vehicals/optimized/vehicals.webp';
+
 export const journey = [
   {
     id: '2004',
     year: '2004',
     lines: ['One Maruti 800.', 'One dream.', 'One promise.'],
-    image:
-      'https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Placeholder for the first Maruti 800',
+    image: maruti800Image,
+    imageAlt: 'Maruti 800, the first vehicle of Shri Mahakal Tours & Travels',
   },
   {
     id: '2008',
@@ -17,9 +21,8 @@ export const journey = [
       'Purchased through a loan.',
       'A risk that became the foundation of our growth.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Placeholder for the Tata Indigo eCS milestone',
+    image:indigo_eCS,
+    imageAlt: 'Tata Indigo eCS from the early years of the business',
   },
   {
     id: '2026',
@@ -30,8 +33,7 @@ export const journey = [
       '100+ Vaishno Devi & Amarnath Journeys',
       'Thousands of trusted journeys.',
     ],
-    image:
-      'https://images.unsplash.com/photo-1464219789935-c2d9d9aba644?auto=format&fit=crop&w=900&q=80',
-    imageAlt: 'Placeholder for the present-day fleet',
+    image:vehicals,
+    imageAlt: 'Present-day fleet of Shri Mahakal Tours & Travels',
   },
 ];

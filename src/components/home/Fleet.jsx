@@ -69,6 +69,12 @@ const FleetCard = ({ vehicle, index, onEnquire }) => {
           {vehicle.title}
         </h3>
         <p className="fleet__capacity">{vehicle.capacity}</p>
+        {vehicle.rate ? (
+          <p className="fleet__rate">
+            <span className="fleet__rateValue">{vehicle.rate.label}</span>
+            <span className="fleet__rateNote">{vehicle.rate.note}</span>
+          </p>
+        ) : null}
         <p className="fleet__idealFor">
           <span className="fleet__idealLabel">Ideal for</span>
           {vehicle.idealFor}
@@ -167,6 +173,12 @@ const Fleet = () => {
           </h3>
           <p className="fleet__description">{featured.description}</p>
           <p className="fleet__capacity">{featured.capacity}</p>
+          {featured.rate ? (
+            <p className="fleet__rate">
+              <span className="fleet__rateValue">{featured.rate.label}</span>
+              <span className="fleet__rateNote">{featured.rate.note}</span>
+            </p>
+          ) : null}
           <ul className="fleet__features">
             {featured.features.map((feature) => (
               <li key={feature}>{feature}</li>

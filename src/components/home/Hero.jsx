@@ -58,8 +58,9 @@ const Hero = () => {
           initial="hidden"
           animate="visible"
         >
-          <span className="hero__subheading-lead">Built on Trust Since 2004.</span>
-          Serving families with safe, comfortable and memorable journeys.
+          <span className="hero__subheading-lead">Taxi &amp; cab service in Sehore since 2004.</span>
+          Local taxis, outstation cabs, airport and railway transfers, and pilgrimage
+          journeys across Madhya Pradesh.
         </motion.p>
 
         <motion.div

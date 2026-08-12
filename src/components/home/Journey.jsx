@@ -1,9 +1,9 @@
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import {
   motion,
   useInView,
   useReducedMotion,
-  useScroll,
+  useMotionValue,
   useSpring,
   useTransform,
 } from 'framer-motion';
@@ -85,16 +85,77 @@ const JourneyChapter = ({ chapter, index }) => {
 const Journey = () => {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({
-    target: sectionRef,
-    offset: ['start center', 'end center'],
-  });
-  const lineProgress = useSpring(scrollYProgress, {
+  // Manual scroll progress to replace Framer Motion useScroll/measureScroll.
+  // Offset mapping matches: ['start center', 'end center'].
+  const scrollProgress = useMotionValue(0);
+  const lineProgress = useSpring(scrollProgress, {
     stiffness: 80,
     damping: 28,
     restDelta: 0.001,
   });
   const lineScale = useTransform(lineProgress, [0, 1], [0.08, 1]);
+
+  useEffect(() => {
+    if (!sectionRef.current) return undefined;
+    if (reduceMotion) return undefined;
+    if (typeof IntersectionObserver === 'undefined') return undefined;
+
+    const el = sectionRef.current;
+    let rafId = 0;
+    let isActive = false;
+
+    const update = () => {
+      if (!isActive) return;
+      const rect = el.getBoundingClientRect();
+      const height = rect.height || 1;
+      const viewportCenter = window.innerHeight / 2;
+
+      // Progress 0 when target start (top) hits viewport center.
+      // Progress 1 when target end (bottom) hits viewport center.
+      const next =
+        (viewportCenter - rect.top) / height;
+
+      const clamped = Math.min(1, Math.max(0, next));
+      scrollProgress.set(clamped);
+
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    const start = () => {
+      if (isActive) return;
+      isActive = true;
+      // Sync immediately so the spine doesn't "jump" one frame late.
+      const rect = el.getBoundingClientRect();
+      const height = rect.height || 1;
+      const viewportCenter = window.innerHeight / 2;
+      const next = (viewportCenter - rect.top) / height;
+      scrollProgress.set(Math.min(1, Math.max(0, next)));
+      rafId = window.requestAnimationFrame(update);
+    };
+
+    const stop = () => {
+      isActive = false;
+      if (rafId) {
+        window.cancelAnimationFrame(rafId);
+        rafId = 0;
+      }
+    };
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) start();
+        else stop();
+      },
+      { rootMargin: '200px 0px', threshold: 0.01 },
+    );
+
+    io.observe(el);
+
+    return () => {
+      stop();
+      io.disconnect();
+    };
+  }, [reduceMotion, scrollProgress]);
 
   return (
     <section

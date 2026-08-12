@@ -3,11 +3,19 @@ export const footerBrand = {
   lines: ['Every Journey.', 'Every Blessing.', 'Built on Trust Since 2004.'],
 };
 
-export const footerQuickLinks = [
-  { label: 'Home', href: '#home' },
-  { label: 'Fleet', href: '#fleet' },
-  { label: 'Sacred Journeys', href: '#pilgrimage' },
-  { label: 'Contact', href: '#contact' },
+export const footerExploreLinks = [
+  { label: 'Home', href: '/' },
+  { label: 'Taxi & cab services', href: '/services' },
+  { label: 'Destinations', href: '/destinations' },
+  { label: 'Routes from Sehore', href: '/routes' },
+  { label: 'Contact', href: '/contact' },
+];
+
+export const footerLocationLinks = [
+  { label: 'Taxi in Sehore', href: '/locations/sehore' },
+  { label: 'Taxi for Bhopal', href: '/locations/bhopal' },
+  { label: 'Taxi for Indore', href: '/locations/indore' },
+  { label: 'Taxi for Ujjain', href: '/locations/ujjain' },
 ];
 
 export const footerBottom = {

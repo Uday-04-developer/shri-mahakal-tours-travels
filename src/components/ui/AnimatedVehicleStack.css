@@ -24,6 +24,9 @@
   border: 1px solid color-mix(in srgb, var(--color-border, #e5dfd5) 70%, #b8975a 30%);
   background: #e8dfd2;
   box-shadow: 0 16px 36px rgb(35 25 18 / 12%);
+}
+
+.vehicleStack__card--active {
   will-change: transform, opacity;
 }
 
@@ -157,7 +160,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .vehicleStack__card {
+  .vehicleStack__card--active {
     will-change: auto;
   }
 

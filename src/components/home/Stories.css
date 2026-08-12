@@ -145,6 +145,55 @@
   color: var(--color-text);
 }
 
+.stories__dragCue {
+  position: absolute;
+  left: 50%;
+  bottom: 1.15rem;
+  z-index: 6;
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.95rem 0.55rem 0.7rem;
+  border: 1px solid color-mix(in srgb, var(--color-border) 72%, #b8975a 28%);
+  border-radius: var(--radius-pill);
+  background: color-mix(in srgb, var(--color-surface) 88%, #f7f4ef 12%);
+  box-shadow: 0 10px 28px rgba(35, 25, 18, 0.1);
+  pointer-events: none;
+  transform: translateX(-50%);
+}
+
+.stories__dragCueHand {
+  display: grid;
+  place-items: center;
+  width: 1.85rem;
+  height: 1.85rem;
+  border-radius: 50%;
+  color: #6b1e24;
+  background: color-mix(in srgb, white 70%, #f7f4ef 30%);
+  font-size: 1.05rem;
+  animation: stories-drag-hand 1.6s ease-in-out infinite;
+}
+
+.stories__dragCueText {
+  margin: 0;
+  color: var(--color-text);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+@keyframes stories-drag-hand {
+  0%,
+  100% {
+    transform: translate(0, 0);
+  }
+  45% {
+    transform: translate(10px, -8px);
+  }
+}
+
 @media (max-width: 720px) {
   .stories__intro {
     width: min(100% - 2rem, 42rem);
@@ -166,6 +215,12 @@
     gap: 1rem;
     place-items: center;
     min-height: auto;
+  }
+
+  .stories__dragCue,
+  .stories__dragCueHand {
+    animation: none;
+    display: none;
   }
 
   .stories__cardSlot {

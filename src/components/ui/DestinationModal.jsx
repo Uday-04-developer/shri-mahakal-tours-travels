@@ -57,38 +57,24 @@ const DestinationModal = ({ destination, onClose, onPlanJourney }) => {
             role="dialog"
             aria-modal="true"
             aria-labelledby={`destination-modal-${destination.id}`}
-            layoutId={reduceMotion ? undefined : `destination-card-${destination.id}`}
-            initial={
-              reduceMotion
-                ? false
-                : { opacity: 0.85, scale: 0.92, rotateX: 18, y: 28 }
-            }
-            animate={{ opacity: 1, scale: 1, rotateX: 0, y: 0 }}
-            exit={
-              reduceMotion
-                ? { opacity: 0 }
-                : { opacity: 0, scale: 0.94, rotateX: 8, y: 12 }
-            }
+            initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={reduceMotion ? { opacity: 0 } : { opacity: 0, y: 10 }}
             transition={
               reduceMotion
                 ? { duration: 0 }
-                : { type: 'spring', stiffness: 260, damping: 22, mass: 0.85 }
+                : { duration: 0.22, ease: [0.22, 1, 0.36, 1] }
             }
-            style={{ transformPerspective: 900 }}
           >
-            <motion.div
-              className="destinationModal__media"
-              layoutId={
-                reduceMotion ? undefined : `destination-image-${destination.id}`
-              }
-            >
+            <div className="destinationModal__media">
               <img
                 src={destination.image}
                 alt={destination.alt}
                 className="destinationModal__image"
+                decoding="async"
               />
               <div className="destinationModal__mediaShade" aria-hidden="true" />
-            </motion.div>
+            </div>
 
             <div className="destinationModal__body">
               <button

@@ -43,6 +43,10 @@ export const fleet = [
     // Aura frames are taller (~1.5) than Ertiga (~1.78) — crop height to match
     spinHeightTighten: 1.22,
     alt: 'Hyundai Aura — drag to spin 360 view',
+    rate: {
+      label: '₹10–11 / km',
+      note: 'Toll and parking not included',
+    },
     featured: false,
   },
   {
@@ -57,6 +61,10 @@ export const fleet = [
     brandName: 'Maruti Suzuki',
     modelName: 'Ertiga',
     alt: 'Maruti Suzuki Ertiga — drag to spin 360 view',
+    rate: {
+      label: '₹11–12 / km',
+      note: 'Toll and parking not included',
+    },
     featured: false,
   },
   {
@@ -73,11 +81,15 @@ export const fleet = [
     // Same taller studio framing as Aura — match Ertiga on-card height
     spinHeightTighten: 1.22,
     alt: 'Toyota Innova — drag to spin 360 view',
+    rate: {
+      label: '₹16–17 / km',
+      note: 'Toll and parking not included',
+    },
     featured: false,
   },
   {
     id: 'mini-bus',
-    category: 'Mini Bus · Traveller N',
+    category: 'Mini Bus · Force Urbania',
     title: 'Medium groups, full comfort.',
     capacity: '10–17 seater',
     idealFor: 'Medium groups, shared journeys',
@@ -85,10 +97,14 @@ export const fleet = [
     image: forceTravellerPoster,
     spinFrames: forceTravellerFrames,
     brandName: 'Force',
-    modelName: 'Traveller N',
+    modelName: 'Urbania',
     // Same taller studio framing as Aura/Innova — match Ertiga on-card height
     spinHeightTighten: 1.22,
-    alt: 'Force Traveller N — drag to spin 360 view',
+    alt: 'Force Urbania — drag to spin 360 view',
+    rate: {
+      label: '₹25–35 / km',
+      note: 'Toll and parking not included',
+    },
     featured: false,
   },
   {
@@ -104,6 +120,10 @@ export const fleet = [
     modelName: 'Traveller',
     spinHeightTighten: 1.22,
     alt: 'Force Traveller — drag to spin 360 view',
+    rate: {
+      label: '₹35 / km',
+      note: 'Toll and parking not included',
+    },
     featured: false,
   },
 ];

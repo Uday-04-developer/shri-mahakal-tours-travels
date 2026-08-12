@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+# After setting VITE_SITE_URL, production builds write the Sitemap line automatically.

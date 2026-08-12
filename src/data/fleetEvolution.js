@@ -3,6 +3,8 @@ import { auraPoster } from './auraFrames';
 import { ertigaPoster } from './ertigaFrames';
 import { forceTravellerPoster } from './forceTravellerFrames';
 import { innovaPoster } from './innovaFrames';
+import maruti800 from '../assets/timeline/journey_vehicals/optimized/maruti800.webp';
+import indigoEcs from '../assets/timeline/journey_vehicals/optimized/indigo_eCS.webp';
 
 /**
  * Fleet evolution for Trust section — first car (2004) → latest vehicles.
@@ -15,7 +17,7 @@ export const fleetEvolution = [
     brandName: 'Maruti Suzuki',
     year: '2004',
     note: 'Where the journey began — one car, one promise.',
-    src: 'https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=900&q=80',
+    src: maruti800,
   },
   {
     id: 'tata-indigo',
@@ -23,7 +25,7 @@ export const fleetEvolution = [
     brandName: 'Tata Motors',
     year: '2008',
     note: 'Bought on a loan — the risk that built our growth.',
-    src: 'https://images.unsplash.com/photo-1485291571150-772bcfc10da5?auto=format&fit=crop&w=900&q=80',
+    src: indigoEcs,
   },
   {
     id: 'hyundai-aura',
@@ -51,7 +53,7 @@ export const fleetEvolution = [
   },
   {
     id: 'force-traveller',
-    modelName: 'Traveller N',
+    modelName: 'Urbania ',
     brandName: 'Force',
     year: 'Group travel',
     note: 'Built for medium groups and shared journeys.',

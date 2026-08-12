@@ -1,34 +1,33 @@
-import { CONTACT } from '../../config/contact';
+import { Link } from 'react-router-dom';
+import { CONTACT, getBookingWhatsAppUrl } from '../../config/contact';
 import {
   footerBottom,
   footerBrand,
-  footerQuickLinks,
+  footerExploreLinks,
+  footerLocationLinks,
 } from '../../data/footer';
 import FooterMap from './FooterMap';
 import './Footer.css';
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-const scrollToSection = (event, href) => {
-  if (!href.startsWith('#')) return;
-
-  event.preventDefault();
-  const target = href.slice(1);
-  const section = document.getElementById(target);
-
-  if (section) {
-    section.scrollIntoView({
-      behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-      block: 'start',
-    });
-    window.history.replaceState(null, '', href);
+const FooterLink = ({ href, children }) => {
+  if (href.startsWith('http')) {
+    return (
+      <a className="footer__link" href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
   }
+
+  return (
+    <Link className="footer__link" to={href}>
+      {children}
+    </Link>
+  );
 };
 
 const Footer = () => {
-  const { address, email, instagram, phoneDisplay, phoneTel } = CONTACT;
+  const { address, email, instagram, phoneDisplay, phoneTel, whatsappDisplay } = CONTACT;
+  const whatsappUrl = getBookingWhatsAppUrl();
 
   return (
     <footer className="footer" aria-labelledby="footer-brand">
@@ -48,17 +47,22 @@ const Footer = () => {
           </div>
 
           <div className="footer__col">
-            <h3 className="footer__heading">Quick Links</h3>
+            <h3 className="footer__heading">Explore</h3>
             <ul className="footer__list">
-              {footerQuickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    className="footer__link"
-                    href={link.href}
-                    onClick={(event) => scrollToSection(event, link.href)}
-                  >
-                    {link.label}
-                  </a>
+              {footerExploreLinks.map((link) => (
+                <li key={link.href}>
+                  <FooterLink href={link.href}>{link.label}</FooterLink>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="footer__col">
+            <h3 className="footer__heading">Taxi in</h3>
+            <ul className="footer__list">
+              {footerLocationLinks.map((link) => (
+                <li key={link.href}>
+                  <FooterLink href={link.href}>{link.label}</FooterLink>
                 </li>
               ))}
             </ul>
@@ -71,6 +75,17 @@ const Footer = () => {
                 <span className="footer__label">Phone</span>
                 <a className="footer__link" href={`tel:${phoneTel}`}>
                   {phoneDisplay}
+                </a>
+              </li>
+              <li>
+                <span className="footer__label">WhatsApp</span>
+                <a
+                  className="footer__link"
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  {whatsappDisplay}
                 </a>
               </li>
               <li>
@@ -92,13 +107,8 @@ const Footer = () => {
                 </address>
                 <FooterMap />
               </li>
-            </ul>
-          </div>
-
-          <div className="footer__col">
-            <h3 className="footer__heading">Follow Us</h3>
-            <ul className="footer__list">
               <li>
+                <span className="footer__label">Follow</span>
                 <a
                   className="footer__link"
                   href={instagram.url}

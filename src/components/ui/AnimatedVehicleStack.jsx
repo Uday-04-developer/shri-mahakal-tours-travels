@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { LuChevronLeft, LuChevronRight } from 'react-icons/lu';
 import './AnimatedVehicleStack.css';
@@ -10,7 +10,11 @@ import './AnimatedVehicleStack.css';
  */
 const AnimatedVehicleStack = ({ vehicles = [], className = '' }) => {
   const reduceMotion = useReducedMotion();
+  const rootRef = useRef(null);
   const [active, setActive] = useState(0);
+  const [isVisible, setIsVisible] = useState(
+    () => typeof IntersectionObserver === 'undefined',
+  );
   const count = vehicles.length;
 
   // Stable tilts — same every render (not Math.random)
@@ -29,12 +33,30 @@ const AnimatedVehicleStack = ({ vehicles = [], className = '' }) => {
     setActive((prev) => (prev - 1 + count) % count);
   }, [count]);
 
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === 'undefined') return undefined;
+
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        setIsVisible((prev) =>
+          prev === entry.isIntersecting ? prev : entry.isIntersecting,
+        );
+      },
+      { rootMargin: '80px 0px', threshold: 0 },
+    );
+    io.observe(root);
+    return () => io.disconnect();
+  }, []);
+
   if (count === 0) return null;
 
+  const canFloat = isVisible && !reduceMotion;
   const current = vehicles[active];
 
   return (
     <div
+      ref={rootRef}
       className={`vehicleStack${className ? ` ${className}` : ''}`}
       aria-roledescription="carousel"
       aria-label="Our fleet from the first car to today"
@@ -47,21 +69,21 @@ const AnimatedVehicleStack = ({ vehicles = [], className = '' }) => {
           return (
             <motion.div
               key={vehicle.id}
-              className="vehicleStack__card"
+              className={`vehicleStack__card${isActive ? ' vehicleStack__card--active' : ''}`}
               initial={false}
               animate={{
                 opacity: isActive ? 1 : 0.7,
                 scale: isActive ? 1 : 0.95,
                 rotate: isActive ? 0 : tilt,
                 zIndex: isActive ? 40 : count + 2 - index,
-                y: reduceMotion ? 0 : isActive ? [0, -12, 0] : 0,
+                y: canFloat && isActive ? [0, -12, 0] : 0,
               }}
               transition={{
                 duration: reduceMotion ? 0 : 0.4,
                 ease: 'easeInOut',
                 y: {
                   duration: reduceMotion ? 0 : 6,
-                  repeat: isActive && !reduceMotion ? Infinity : 0,
+                  repeat: canFloat && isActive ? Infinity : 0,
                   ease: 'easeInOut',
                 },
               }}
@@ -74,6 +96,7 @@ const AnimatedVehicleStack = ({ vehicles = [], className = '' }) => {
                 alt=""
                 draggable={false}
                 loading={index === 0 ? 'eager' : 'lazy'}
+                decoding="async"
               />
             </motion.div>
           );
