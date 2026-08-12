@@ -1,22 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 100">
-  <text
-    x="310"
-    y="46"
-    text-anchor="middle"
-    fill="#25231F"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="36"
-    font-weight="900"
-    letter-spacing="1.9"
-  >
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 450 200">
+  <text x="250" y="165" text-anchor="middle" fill="#f8f4f0" font-family="Georgia, 'Times New Roman', serif" font-size="196" font-weight="900" letter-spacing="1.9">
     CAB
   </text>
-
-  <path
-    d="M155 62H465"
-    stroke="#B8873A"
-    stroke-width="2"
-  />
-
-
 </svg>
