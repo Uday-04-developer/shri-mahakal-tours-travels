@@ -1,5 +1,6 @@
 import { Helmet } from 'react-helmet-async';
 import { DEFAULT_DESCRIPTION, LANGUAGE, SITE_NAME, SITE_URL, absoluteUrl } from '../../config/site';
+import { isStaffPath } from '../../data/seo/paths';
 
 const Seo = ({
   title,
@@ -8,9 +9,10 @@ const Seo = ({
   noindex = false,
   ogType = 'website',
 }) => {
+  const hideFromIndex = noindex || isStaffPath(path);
   const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
-  const canonical = SITE_URL ? absoluteUrl(path) : undefined;
-  const robots = noindex ? 'noindex, nofollow' : 'index, follow';
+  const canonical = !hideFromIndex && SITE_URL ? absoluteUrl(path) : undefined;
+  const robots = hideFromIndex ? 'noindex, nofollow' : 'index, follow';
 
   return (
     <Helmet>
