@@ -79,4 +79,34 @@ export const staffApi = {
   getDriver: (id) => staffRequest(`/api/staff/drivers/${id}`),
   createDriver: (body) => staffRequest('/api/staff/drivers', { method: 'POST', body }),
   updateDriver: (id, body) => staffRequest(`/api/staff/drivers/${id}`, { method: 'PATCH', body }),
+  downloadBookingsCsv: async () => {
+    const response = await fetch('/api/staff/bookings/export', { credentials: 'include' });
+    if (!response.ok) {
+      const data = await parseBody(response);
+      const error = new Error(data.error || 'Could not export bookings');
+      error.status = response.status;
+      error.data = data;
+      throw error;
+    }
+
+    const blob = await response.blob();
+    const disposition = response.headers.get('Content-Disposition') || '';
+    const match = disposition.match(/filename="([^"]+)"/);
+    const filename = match?.[1] || 'staff-bookings.csv';
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = filename;
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    URL.revokeObjectURL(url);
+    return filename;
+  },
+  cleanupStatus: () => staffRequest('/api/staff/bookings/cleanup'),
+  deletePreviousYearBookings: (year) =>
+    staffRequest('/api/staff/bookings/cleanup', {
+      method: 'POST',
+      body: { confirm: true, year },
+    }),
 };

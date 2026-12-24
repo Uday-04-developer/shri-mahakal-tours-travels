@@ -5,6 +5,7 @@ import StaffAccounts from './StaffAccounts';
 import StaffDrivers from './StaffDrivers';
 import StaffHome from './StaffHome';
 import StaffLogin from './StaffLogin';
+import StaffRecords from './StaffRecords';
 import StaffSetup from './StaffSetup';
 import StaffShell from './StaffShell';
 import './staff.css';
@@ -50,6 +51,14 @@ const StaffApp = () => (
           element={
             <RequireStaff>
               <StaffDrivers />
+            </RequireStaff>
+          }
+        />
+        <Route
+          path="records"
+          element={
+            <RequireStaff>
+              <StaffRecords />
             </RequireStaff>
           }
         />

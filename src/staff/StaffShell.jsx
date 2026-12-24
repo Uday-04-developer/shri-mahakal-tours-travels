@@ -5,7 +5,8 @@ const StaffShell = () => {
   const { user, logout } = useStaffAuth();
   const navigate = useNavigate();
   const location = useLocation();
-  const calendarWide = Boolean(user) && (location.pathname === '/staff' || location.pathname === '/staff/');
+  const signedIn = Boolean(user);
+  const calendarWide = signedIn && (location.pathname === '/staff' || location.pathname === '/staff/');
 
   const handleLogout = async () => {
     await logout();
@@ -13,7 +14,7 @@ const StaffShell = () => {
   };
 
   return (
-    <div className={`staffApp${calendarWide ? ' staffApp--calendar' : ''}`}>
+    <div className={`staffApp${signedIn ? ' staffApp--signed-in' : ''}${calendarWide ? ' staffApp--calendar' : ''}`}>
       <a className="skip-link" href="#staff-main">
         Skip to content
       </a>
@@ -33,6 +34,9 @@ const StaffShell = () => {
               </Link>
               <Link className="staffHeader__link" to="/staff/drivers">
                 Drivers
+              </Link>
+              <Link className="staffHeader__link" to="/staff/records">
+                Records
               </Link>
               {user.role === 'owner' ? (
                 <Link className="staffHeader__link" to="/staff/accounts">
