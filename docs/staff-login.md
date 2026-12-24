@@ -54,7 +54,7 @@ Owner accounts cannot be removed from the staff screen.
 
 - `/staff/setup` — first owner only
 - `/staff/login` — sign in
-- `/staff` — signed-in staff month calendar
+- `/staff` — signed-in staff month calendar, with add, edit, and cancel
 - `/staff/accounts` — owner staff list, add, and remove
 
 Calendar details: [staff-calendar.md](staff-calendar.md).

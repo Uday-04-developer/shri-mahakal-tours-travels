@@ -84,6 +84,17 @@ export async function onRequestPost(context) {
     if (driver.active !== 1) return error('Driver is not active');
   }
 
+  const clashes = await findClashes(context.env.DB, {
+    vehicleId,
+    startAt,
+    endAt,
+  });
+  if (clashes.length && body.acknowledge_clash !== true) {
+    return error('This booking clashes with another confirmed booking on the same car', 409, {
+      clashes: clashes.map(serializeBooking),
+    });
+  }
+
   const timestamp = nowIso();
   const booking = {
     id: newId(),
@@ -124,13 +135,6 @@ export async function onRequestPost(context) {
       booking.updated_at,
     )
     .run();
-
-  const clashes = await findClashes(context.env.DB, {
-    vehicleId,
-    startAt,
-    endAt,
-    excludeId: booking.id,
-  });
 
   return json(
     {

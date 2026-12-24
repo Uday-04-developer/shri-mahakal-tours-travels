@@ -113,7 +113,9 @@
   font-weight: 650;
 }
 
-.staffForm input {
+.staffForm input,
+.staffForm select,
+.staffForm textarea {
   width: 100%;
   padding: 0.7rem 0.8rem;
   border: 1px solid var(--color-border);
@@ -121,6 +123,11 @@
   background: #fff;
   color: var(--color-text);
   font: inherit;
+}
+
+.staffForm textarea {
+  resize: vertical;
+  min-height: 5.5rem;
 }
 
 .staffButton {
@@ -141,8 +148,10 @@
 }
 
 .staffButton:disabled {
-  opacity: 0.65;
-  cursor: wait;
+  background: #cfc6ba;
+  color: #3f3a34;
+  opacity: 1;
+  cursor: not-allowed;
 }
 
 .staffButton--ghost {
@@ -395,6 +404,20 @@
   white-space: nowrap;
 }
 
+.staffCalendar__actions {
+  margin-bottom: 0.85rem;
+}
+
+.staffCalendar__bookCar {
+  justify-self: start;
+  padding: 0;
+  color: var(--color-accent);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
 .staffCalendar__track {
   grid-column: 2 / -1;
   position: relative;
@@ -505,7 +528,9 @@
 .staffBookingPanel__card {
   position: relative;
   z-index: 1;
-  width: min(100%, 28rem);
+  width: min(100%, 34rem);
+  max-height: min(92vh, 52rem);
+  overflow: auto;
   padding: 1.35rem;
   border-radius: var(--radius-md);
   background: var(--color-surface);
@@ -548,6 +573,68 @@
   margin: 1rem 0;
   color: var(--color-text-muted);
   font-size: var(--text-sm);
+}
+
+.staffBookingForm__pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.staffBookingForm__hint,
+.staffBookingForm__optional {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.staffBookingForm__optional {
+  font-weight: 650;
+}
+
+.staffClashBox {
+  padding: 0.85rem 0.9rem;
+  border: 1px solid #c46a4a;
+  border-radius: var(--radius-sm);
+  background: #f8e6de;
+}
+
+.staffClashBox .staffCalendar__clashNote {
+  margin-top: 0;
+}
+
+.staffForm .staffBookingForm__check {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.55rem;
+  font-weight: 650;
+}
+
+.staffForm .staffBookingForm__check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  margin-top: 0.15rem;
+  padding: 0;
+  flex: 0 0 auto;
+}
+
+.staffBookingForm__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+}
+
+.staffBookingForm__cancel {
+  display: grid;
+  gap: 0.7rem;
+  padding-top: 0.35rem;
+  border-top: 1px solid var(--color-border);
+}
+
+@media (max-width: 520px) {
+  .staffBookingForm__pair {
+    grid-template-columns: 1fr;
+  }
 }
 
 @media (max-width: 720px) {

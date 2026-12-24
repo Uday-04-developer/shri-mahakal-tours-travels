@@ -1,6 +1,6 @@
-# Staff month calendar
+# Staff month calendar and bookings
 
-Signed-in staff open `/staff` and see a read-only month calendar. Unauthenticated visits still go to `/staff/login`. This screen does not add, edit, or cancel bookings.
+Signed-in staff open `/staff` and see a month calendar. Unauthenticated visits still go to `/staff/login`. Staff can add, edit, and cancel bookings from this screen.
 
 ## Layout
 
@@ -21,14 +21,25 @@ Each confirmed booking is a span on its car. The span shows:
 
 Times are India-local wall times stored as `YYYY-MM-DDTHH:MM:SS`. The calendar prints the date and `HH:MM`, for example `24 Dec 2026, 09:00`.
 
-Tap a span to open a read-only booking panel (`#booking-open-panel`, `data-open-booking`). A later task can use that panel for add, edit, and cancel.
+## Add, edit, and cancel
+
+- **Add booking** on the calendar header, or **Book this car** on a car row, opens the booking form.
+- Tap a confirmed span to edit that booking. The form includes car, start date and time, end date and time, customer name and phone, and optional pickup, destination, and notes.
+- To change when a trip finishes, open the booking, edit **End date** and **End time**, then **Save changes**.
+- End datetime must be on or after start datetime.
+- Driver stays empty on this form. A searchable driver dropdown is a later task.
+- Tap **Cancel booking** on an existing confirmed booking, then **Confirm cancel**. The booking stays on the calendar as cancelled history.
+
+Cancelled bookings stay in history and no longer count as booked. They open as a read-only history panel.
 
 ## Clashes and cancelled bookings
 
 Same-car overlapping **confirmed** bookings are allowed. The calendar highlights every booking in a clash. If one of those bookings was created later, it is marked **Later booking**.
 
-Cancelled bookings stay on the calendar as history. They do not count as booked and they do not take part in clash highlighting.
+When a new or edited confirmed booking overlaps another confirmed booking on the same car, the form shows a warning and lists the other bookings. Staff must tick **I understand this clashes** before save. The API returns `409` if that confirmation is missing.
+
+Cancelled bookings do not count as booked and they do not take part in clash highlighting.
 
 ## Out of scope here
 
-Add, edit, and cancel booking form; driver phone book; export; previous-year cleanup; public robots and sitemap changes.
+Driver phone book and searchable driver dropdown; export; previous-year cleanup; public robots and sitemap changes.
