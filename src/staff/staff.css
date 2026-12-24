@@ -199,3 +199,387 @@
     flex-direction: column;
   }
 }
+
+.staffApp--calendar .staffHeader__inner,
+.staffMain--calendar {
+  width: min(100% - 1.25rem, 92rem);
+}
+
+.staffCalendar h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  font-weight: 500;
+  letter-spacing: var(--tracking-tight);
+}
+
+.staffCalendar__intro {
+  margin-bottom: 1.25rem;
+}
+
+.staffCalendar__titleRow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem 1.25rem;
+  margin-bottom: 0.75rem;
+}
+
+.staffCalendar__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.staffCalendar__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem 1.1rem;
+  margin-bottom: 0.55rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.staffCalendar__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.staffCalendar__swatch {
+  width: 0.85rem;
+  height: 0.85rem;
+  border-radius: 0.2rem;
+  border: 1px solid var(--color-border);
+}
+
+.staffCalendar__swatch--booked {
+  background: #dce8d8;
+}
+
+.staffCalendar__swatch--clash {
+  background: #f3d2c4;
+}
+
+.staffCalendar__swatch--later {
+  background: #e8c36a;
+}
+
+.staffCalendar__swatch--cancelled {
+  background: repeating-linear-gradient(
+    -45deg,
+    #ece7df,
+    #ece7df 4px,
+    #ddd6cb 4px,
+    #ddd6cb 8px
+  );
+}
+
+.staffCalendar__counts {
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.staffCalendar__clashNote {
+  margin: 0.85rem 0 0.5rem;
+  color: var(--color-accent);
+  font-size: var(--text-sm);
+}
+
+.staffCalendar__scroll {
+  overflow-x: auto;
+  overflow-y: hidden;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  scrollbar-width: thin;
+}
+
+.staffCalendar__scroll::-webkit-scrollbar {
+  display: block;
+  height: 0.7rem;
+}
+
+.staffCalendar__grid {
+  --staff-car-col: 14.25rem;
+  --staff-day-col: 5.6rem;
+  display: grid;
+  grid-template-columns: var(--staff-car-col) repeat(var(--staff-day-count), var(--staff-day-col));
+  min-width: max-content;
+}
+
+.staffCalendar__corner,
+.staffCalendar__dayHead,
+.staffCalendar__car,
+.staffCalendar__track {
+  border-bottom: 1px solid var(--color-border);
+}
+
+.staffCalendar__corner,
+.staffCalendar__car {
+  position: sticky;
+  left: 0;
+  z-index: 2;
+  background: var(--color-surface);
+  border-right: 1px solid var(--color-border);
+}
+
+.staffCalendar__corner {
+  padding: 0.75rem 0.85rem;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+  color: var(--color-text-muted);
+}
+
+.staffCalendar__dayHead {
+  display: grid;
+  justify-items: center;
+  gap: 0.1rem;
+  padding: 0.55rem 0.2rem;
+  background: var(--color-bg);
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+}
+
+.staffCalendar__dayHead strong {
+  color: var(--color-text);
+  font-size: var(--text-sm);
+}
+
+.staffCalendar__dayHead.is-today,
+.staffCalendar__dayCell.is-today {
+  background: rgb(184 151 90 / 16%);
+}
+
+.staffCalendar__row {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: var(--staff-car-col) repeat(var(--staff-day-count), var(--staff-day-col));
+}
+
+.staffCalendar__car {
+  display: grid;
+  align-content: start;
+  gap: 0.4rem;
+  padding: 0.75rem 0.8rem 0.9rem;
+  overflow: hidden;
+}
+
+.staffCalendar__car img {
+  width: 100%;
+  height: 5.4rem;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg-secondary);
+}
+
+.staffCalendar__model {
+  display: grid;
+  font-size: var(--text-sm);
+  font-weight: 650;
+}
+
+.staffCalendar__model span {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.staffCalendar__plate {
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 1.7vw, 1.55rem);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  line-height: 1.15;
+  white-space: nowrap;
+}
+
+.staffCalendar__track {
+  grid-column: 2 / -1;
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(var(--staff-day-count), var(--staff-day-col));
+  grid-template-rows: repeat(var(--staff-lane-count), minmax(4.85rem, auto));
+  min-height: 8.6rem;
+  padding: 0.45rem 0;
+  gap: 0.3rem 0;
+}
+
+.staffCalendar__days {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(var(--staff-day-count), var(--staff-day-col));
+  pointer-events: none;
+}
+
+.staffCalendar__dayCell {
+  border-right: 1px solid rgb(229 223 213 / 80%);
+}
+
+.staffCalendar__free {
+  grid-column: 1 / -1;
+  align-self: center;
+  padding: 0 0.8rem;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+.staffCalendar__span {
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 0.12rem;
+  margin: 0 0.2rem;
+  padding: 0.4rem 0.45rem;
+  border-radius: var(--radius-sm);
+  text-align: left;
+  color: var(--color-text);
+}
+
+.staffCalendar__customer,
+.staffCalendar__when {
+  display: block;
+  position: sticky;
+  left: calc(var(--staff-car-col) + 0.45rem);
+  width: max-content;
+  max-width: calc(100% - 0.2rem);
+}
+
+.staffCalendar__span.is-booked {
+  background: #dce8d8;
+}
+
+.staffCalendar__span.is-clash {
+  background: #f3d2c4;
+  box-shadow: inset 0 0 0 1px #c46a4a;
+}
+
+.staffCalendar__span.is-later {
+  background: #f0d48a;
+  box-shadow: inset 0 0 0 1px #b8975a;
+}
+
+.staffCalendar__span.is-cancelled {
+  background: repeating-linear-gradient(
+    -45deg,
+    #f4f0ea,
+    #f4f0ea 5px,
+    #e7e0d6 5px,
+    #e7e0d6 10px
+  );
+  color: var(--color-text);
+  box-shadow: inset 0 0 0 1px #cfc6ba;
+}
+
+.staffCalendar__span.is-cancelled .staffCalendar__customer {
+  color: var(--color-text-muted);
+}
+
+.staffCalendar__customer {
+  font-size: var(--text-sm);
+  font-weight: 700;
+}
+
+.staffCalendar__when {
+  font-size: 0.72rem;
+  line-height: 1.25;
+}
+
+.staffBookingPanel {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 1rem;
+}
+
+.staffBookingPanel__backdrop {
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay);
+}
+
+.staffBookingPanel__card {
+  position: relative;
+  z-index: 1;
+  width: min(100%, 28rem);
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-soft);
+}
+
+.staffBookingPanel__card h2 {
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 500;
+  margin-bottom: 0.9rem;
+}
+
+.staffBookingPanel__meta {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.staffBookingPanel__meta div {
+  display: grid;
+  gap: 0.1rem;
+}
+
+.staffBookingPanel__meta dt {
+  color: var(--color-text-muted);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: var(--tracking-wider);
+  text-transform: uppercase;
+}
+
+.staffBookingPanel__clashes {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0.4rem 0 0.8rem;
+  font-size: var(--text-sm);
+}
+
+.staffBookingPanel__later {
+  margin: 1rem 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-sm);
+}
+
+@media (max-width: 720px) {
+  .staffCalendar__grid,
+  .staffCalendar__row,
+  .staffCalendar__track,
+  .staffCalendar__days,
+  .staffCalendar__span {
+    --staff-car-col: 8.8rem;
+    --staff-day-col: 9.4rem;
+  }
+
+  .staffCalendar__customer,
+  .staffCalendar__when {
+    white-space: normal;
+    max-width: 8.4rem;
+  }
+
+  .staffCalendar__when {
+    font-size: 0.68rem;
+  }
+
+  .staffCalendar__car {
+    padding: 0.55rem 0.55rem 0.7rem;
+  }
+
+  .staffCalendar__car img {
+    height: 3.5rem;
+  }
+
+  .staffCalendar__plate {
+    font-size: 0.95rem;
+    letter-spacing: 0;
+  }
+}
