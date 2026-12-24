@@ -1,4 +1,5 @@
 import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
+import StaffSeo from '../components/seo/StaffSeo';
 import { useStaffAuth } from './staffAuthContext';
 
 const StaffShell = () => {
@@ -15,6 +16,7 @@ const StaffShell = () => {
 
   return (
     <div className={`staffApp${signedIn ? ' staffApp--signed-in' : ''}${calendarWide ? ' staffApp--calendar' : ''}`}>
+      <StaffSeo title="Staff" path={location.pathname} />
       <a className="skip-link" href="#staff-main">
         Skip to content
       </a>
