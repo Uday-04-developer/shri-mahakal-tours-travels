@@ -2,7 +2,7 @@
 
 Staff booking data lives in Cloudflare D1. The browser never talks to D1. Pages Functions under `/api/*` are the only API.
 
-Public marketing pages stay static. The signed-in staff month calendar is at `/staff` ([staff-calendar.md](staff-calendar.md)). Booking form, drivers, export, and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens will call.
+Public marketing pages stay static. The signed-in staff month calendar and booking form are at `/staff` ([staff-calendar.md](staff-calendar.md)). Drivers, export, and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens call.
 
 ## Bindings
 
@@ -56,7 +56,7 @@ Each booking stores trip start and trip end as date **and** time.
 - The API also accepts `start_date` + `start_time` and `end_date` + `end_time`
 - Responses include the combined values and the split date/time fields
 
-The same car may have overlapping **confirmed** bookings. Create/update still succeed; the response includes `clashes` so a later booking form can warn. Cancelled bookings stay in history and do not count as booked.
+The same car may have overlapping **confirmed** bookings. Create/update succeed only after the caller sends `acknowledge_clash: true` when `clashes` would be non-empty; otherwise the API returns `409` with those clashes. The staff booking form shows that warning and requires **I understand this clashes**. Cancelled bookings stay in history and do not count as booked.
 
 ## API (Functions only)
 

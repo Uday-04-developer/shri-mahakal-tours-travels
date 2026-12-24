@@ -56,4 +56,17 @@ export const staffApi = {
     const query = params.toString();
     return staffRequest(`/api/staff/bookings${query ? `?${query}` : ''}`);
   },
+  getBooking: (id) => staffRequest(`/api/staff/bookings/${id}`),
+  createBooking: (body) => staffRequest('/api/staff/bookings', { method: 'POST', body }),
+  updateBooking: (id, body) => staffRequest(`/api/staff/bookings/${id}`, { method: 'PATCH', body }),
+  listClashes: ({ vehicleId, startDate, startTime, endDate, endTime, excludeId } = {}) => {
+    const params = new URLSearchParams();
+    if (vehicleId) params.set('vehicle_id', vehicleId);
+    if (startDate) params.set('start_date', startDate);
+    if (startTime) params.set('start_time', startTime);
+    if (endDate) params.set('end_date', endDate);
+    if (endTime) params.set('end_time', endTime);
+    if (excludeId) params.set('exclude_id', excludeId);
+    return staffRequest(`/api/staff/bookings/clashes?${params.toString()}`);
+  },
 };

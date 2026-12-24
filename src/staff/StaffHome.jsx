@@ -1,12 +1,12 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { staffApi } from './api';
+import BookingForm from './BookingForm';
 import {
   assignLanes,
   dayIndex,
   dayNumber,
   formatBookingInstant,
-  formatBookingRange,
   formatMonthTitle,
   indiaDateParts,
   monthBounds,
@@ -16,78 +16,6 @@ import {
   weekdayLabel,
 } from './calendar';
 import { vehicleImage } from './vehicleImages';
-
-const BookingPanel = ({ booking, vehicle, clashes, onClose }) => {
-  useEffect(() => {
-    if (!booking) return undefined;
-    const onKeyDown = (event) => {
-      if (event.key === 'Escape') onClose();
-    };
-    window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
-  }, [booking, onClose]);
-
-  if (!booking) return null;
-
-  return (
-    <div className="staffBookingPanel" role="dialog" aria-modal="true" aria-labelledby="booking-open-title">
-      <button className="staffBookingPanel__backdrop" type="button" onClick={onClose} aria-label="Close booking" />
-      <section className="staffBookingPanel__card" id="booking-open-panel" data-open-booking={booking.id}>
-        <p className="staffCard__eyebrow">Booking</p>
-        <h2 id="booking-open-title">{booking.customer_name}</h2>
-        <dl className="staffBookingPanel__meta">
-          <div>
-            <dt>Car</dt>
-            <dd>
-              {vehicle ? `${vehicle.model} · ${vehicle.plate}` : booking.vehicle_id}
-            </dd>
-          </div>
-          <div>
-            <dt>Starts</dt>
-            <dd>{formatBookingInstant(booking.start_date, booking.start_time)}</dd>
-          </div>
-          <div>
-            <dt>Ends</dt>
-            <dd>{formatBookingInstant(booking.end_date, booking.end_time)}</dd>
-          </div>
-          <div>
-            <dt>Status</dt>
-            <dd>{booking.status === 'cancelled' ? 'Cancelled' : 'Confirmed'}</dd>
-          </div>
-          {booking.customer_phone ? (
-            <div>
-              <dt>Phone</dt>
-              <dd>{booking.customer_phone}</dd>
-            </div>
-          ) : null}
-        </dl>
-        {booking.status === 'confirmed' && booking.clashes?.length ? (
-          <p className="staffCalendar__clashNote">
-            This booking clashes with {booking.clashes.length} other confirmed booking
-            {booking.clashes.length === 1 ? '' : 's'} on the same car
-            {booking.clash_later ? '. It was created later.' : '.'}
-          </p>
-        ) : null}
-        {clashes.length ? (
-          <ul className="staffBookingPanel__clashes">
-            {clashes.map((other) => (
-              <li key={other.id}>
-                {other.customer_name}: {formatBookingRange(other)}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <p className="staffBookingPanel__later">
-          Adding, editing, and cancelling a booking from this panel comes in a later task. This
-          calendar is read-only for now.
-        </p>
-        <button className="staffButton" type="button" onClick={onClose}>
-          Close
-        </button>
-      </section>
-    </div>
-  );
-};
 
 const StaffHome = () => {
   const today = useMemo(() => indiaDateParts(), []);
@@ -99,7 +27,8 @@ const StaffHome = () => {
   const [bookings, setBookings] = useState([]);
   const [error, setError] = useState('');
   const [loadedKey, setLoadedKey] = useState('');
-  const [openId, setOpenId] = useState(null);
+  const [panel, setPanel] = useState(null);
+  const [refreshNonce, setRefreshNonce] = useState(0);
   const loading = loadedKey !== requestKey;
   const scrollRef = useRef(null);
 
@@ -130,7 +59,7 @@ const StaffHome = () => {
     return () => {
       cancelled = true;
     };
-  }, [bounds.from, bounds.to, requestKey]);
+  }, [bounds.from, bounds.to, requestKey, refreshNonce]);
 
   useEffect(() => {
     if (loading || error) return;
@@ -162,15 +91,27 @@ const StaffHome = () => {
     (booking) => booking.status === 'confirmed' && booking.clashes?.length,
   ).length;
 
-  const openBooking = bookings.find((booking) => booking.id === openId) ?? null;
-  const openVehicle = vehicles.find((vehicle) => vehicle.id === openBooking?.vehicle_id) ?? null;
-  const openClashes = openBooking
-    ? bookings.filter((booking) => openBooking.clashes?.includes(booking.id))
-    : [];
+  const openBooking = panel?.bookingId
+    ? bookings.find((booking) => booking.id === panel.bookingId) ?? null
+    : null;
+
+  const closePanel = () => setPanel(null);
 
   const goToMonth = (next) => {
-    setOpenId(null);
+    setPanel(null);
     setSearchParams({ month: monthKey(next.year, next.month) });
+  };
+
+  const handleSaved = (saved) => {
+    setPanel(null);
+    setRefreshNonce((value) => value + 1);
+    if (saved?.start_date) {
+      const year = Number(saved.start_date.slice(0, 4));
+      const monthNumber = Number(saved.start_date.slice(5, 7));
+      if (year !== month.year || monthNumber !== month.month) {
+        setSearchParams({ month: monthKey(year, monthNumber) });
+      }
+    }
   };
 
   return (
@@ -203,9 +144,20 @@ const StaffHome = () => {
             </button>
           </div>
         </div>
+        <div className="staffCalendar__actions">
+          <button
+            className="staffButton"
+            type="button"
+            disabled={loading || Boolean(error) || vehicles.length === 0}
+            onClick={() => setPanel({ mode: 'create' })}
+          >
+            Add booking
+          </button>
+        </div>
         <p className="staffCard__lead">
           Each row is one car. Booked spans show the customer and the start and end date and time.
-          Clashing bookings on the same car are highlighted, and the later-created booking is marked.
+          Tap a booking to edit it or change the trip end time. Clashing bookings on the same car are
+          highlighted, and the later-created booking is marked.
         </p>
         <ul className="staffCalendar__legend">
           <li>
@@ -264,6 +216,13 @@ const StaffHome = () => {
                       <span>{vehicle.seats_label}</span>
                     </p>
                     <p className="staffCalendar__plate">{vehicle.plate}</p>
+                    <button
+                      className="staffCalendar__bookCar"
+                      type="button"
+                      onClick={() => setPanel({ mode: 'create', vehicleId: vehicle.id })}
+                    >
+                      Book this car
+                    </button>
                   </div>
                   <div
                     className="staffCalendar__track"
@@ -306,7 +265,12 @@ const StaffHome = () => {
                             }}
                             data-booking-id={booking.id}
                             data-open-booking={booking.id}
-                            onClick={() => setOpenId(booking.id)}
+                            onClick={() =>
+                              setPanel({
+                                mode: booking.status === 'cancelled' ? 'view' : 'edit',
+                                bookingId: booking.id,
+                              })
+                            }
                           >
                             <span className="staffCalendar__customer">
                               {booking.customer_name}
@@ -331,12 +295,26 @@ const StaffHome = () => {
         </div>
       ) : null}
 
-      <BookingPanel
-        booking={openBooking}
-        vehicle={openVehicle}
-        clashes={openClashes}
-        onClose={() => setOpenId(null)}
-      />
+      {panel?.mode === 'create' ? (
+        <BookingForm
+          key={`create-${panel.vehicleId || 'any'}`}
+          mode="create"
+          vehicles={vehicles}
+          initialVehicleId={panel.vehicleId}
+          onClose={closePanel}
+          onSaved={handleSaved}
+        />
+      ) : null}
+      {panel && panel.mode !== 'create' && openBooking ? (
+        <BookingForm
+          key={openBooking.id}
+          mode={openBooking.status === 'cancelled' ? 'view' : 'edit'}
+          booking={openBooking}
+          vehicles={vehicles}
+          onClose={closePanel}
+          onSaved={handleSaved}
+        />
+      ) : null}
     </div>
   );
 };

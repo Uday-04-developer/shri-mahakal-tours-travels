@@ -77,6 +77,21 @@ export async function onRequestPatch(context) {
     if (!driver) return error('Driver not found', 404);
   }
 
+  const clashes =
+    status === 'confirmed'
+      ? await findClashes(context.env.DB, {
+          vehicleId,
+          startAt,
+          endAt,
+          excludeId: current.id,
+        })
+      : [];
+  if (clashes.length && body.acknowledge_clash !== true) {
+    return error('This booking clashes with another confirmed booking on the same car', 409, {
+      clashes: clashes.map(serializeBooking),
+    });
+  }
+
   const updatedAt = nowIso();
   await context.env.DB.prepare(
     `UPDATE bookings SET
@@ -101,15 +116,6 @@ export async function onRequestPatch(context) {
     .run();
 
   const booking = await getBooking(context.env.DB, current.id);
-  const clashes =
-    booking.status === 'confirmed'
-      ? await findClashes(context.env.DB, {
-          vehicleId: booking.vehicle_id,
-          startAt: booking.start_at,
-          endAt: booking.end_at,
-          excludeId: booking.id,
-        })
-      : [];
 
   return json({
     booking: serializeBooking(booking),

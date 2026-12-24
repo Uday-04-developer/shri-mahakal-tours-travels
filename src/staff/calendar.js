@@ -138,6 +138,22 @@ export function assignLanes(bookings, from, to) {
   });
 }
 
+export function timeInputValue(time) {
+  return typeof time === 'string' && time.length >= 5 ? time.slice(0, 5) : '';
+}
+
+export function combineDateAndTime(date, time) {
+  if (!date || !time) return '';
+  const hhmmss = time.length === 5 ? `${time}:00` : time;
+  return `${date}T${hhmmss}`;
+}
+
+export function isEndOnOrAfterStart(startDate, startTime, endDate, endTime) {
+  const startAt = combineDateAndTime(startDate, startTime);
+  const endAt = combineDateAndTime(endDate, endTime);
+  return Boolean(startAt && endAt && endAt >= startAt);
+}
+
 export function dayIndex(isoDate, from) {
   const start = Date.UTC(
     Number(from.slice(0, 4)),
