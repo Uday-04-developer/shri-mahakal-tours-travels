@@ -2,7 +2,7 @@
 
 Staff booking data lives in Cloudflare D1. The browser never talks to D1. Pages Functions under `/api/*` are the only API.
 
-Public marketing pages stay static. Staff login, calendar, booking form, drivers, export, and SEO hiding are later tasks; this document covers the database, local bindings, and the Functions those later screens will call.
+Public marketing pages stay static. Calendar, booking form, drivers, export, and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens will call.
 
 ## Bindings
 
@@ -27,15 +27,9 @@ npx wrangler pages dev
 
 Apply migrations again after pulling schema changes. Local D1 state is stored under `.wrangler/state`.
 
-First owner account (once, while `staff_users` is empty):
+First owner account (once, while `staff_users` is empty): open `/staff/setup`, or use the API in [staff-login.md](staff-login.md). Do not commit the real password.
 
-```bash
-curl -s -X POST http://localhost:8788/api/staff/auth/setup \
-  -H 'Content-Type: application/json' \
-  -d '{"email":"owner@example.com","password":"choose-a-strong-password"}'
-```
-
-Login sets an httpOnly `staff_session` cookie. Later staff screens should call `/api/staff/*` with credentials included.
+Login sets an httpOnly `staff_session` cookie. Staff screens call `/api/staff/*` with credentials included.
 
 ## Create the remote database (after Cloudflare login)
 
@@ -69,6 +63,7 @@ The same car may have overlapping **confirmed** bookings. Create/update still su
 Unauthenticated:
 
 - `GET /api/health` — D1 reachable
+- `GET /api/staff/auth/setup` — whether first-owner setup is still open
 - `POST /api/staff/auth/setup` — first owner, only when no staff users exist
 - `POST /api/staff/auth/login`
 - `POST /api/staff/auth/logout`
@@ -80,6 +75,11 @@ Authenticated staff:
 - `GET|POST /api/staff/drivers` · `GET|PATCH /api/staff/drivers/:id`
 - `GET|POST /api/staff/bookings` · `GET|PATCH /api/staff/bookings/:id`
 - `GET /api/staff/bookings/clashes?vehicle_id=&start_at=&end_at=`
+
+Owner only:
+
+- `GET|POST /api/staff/users` — list accounts, add or reactivate staff
+- `DELETE /api/staff/users/:id` — deactivate a staff account
 
 `password_hash` is never returned.
 
