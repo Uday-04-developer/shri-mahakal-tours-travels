@@ -1,0 +1,18 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "shri-mahakal-tours-travels",
+  "pages_build_output_dir": "./dist",
+  "compatibility_date": "2026-12-24",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "staff-bookings",
+      // Placeholder until `npx wrangler d1 create staff-bookings` prints a real UUID.
+      // Local `wrangler pages dev` and `wrangler d1 ... --local` do not need a live database.
+      "database_id": "00000000-0000-4000-8000-000000000001",
+      // Pages local development uses this value to attach the D1 binding.
+      "preview_database_id": "DB",
+      "migrations_dir": "migrations"
+    }
+  ]
+}

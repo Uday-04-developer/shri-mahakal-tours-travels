@@ -1,4 +1,10 @@
-# React + Vite
+# Shri Mahakal Tours & Travels
+
+Public site: Vite + React.
+
+Staff booking data uses Cloudflare Pages Functions and D1. The browser never talks to D1. Local binding, migrations, and API notes: [docs/cloudflare-d1.md](docs/cloudflare-d1.md).
+
+## React + Vite
 
 This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
 
