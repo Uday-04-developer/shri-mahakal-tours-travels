@@ -78,7 +78,8 @@ GBP is usually more important than the website for “taxi near me” / local pa
 ## Remaining technical TODOs
 
 - [ ] Set `VITE_SITE_URL` before launch
-- [ ] Confirm hosting SPA fallback (Vercel rewrite is in `vercel.json`; other hosts need an equivalent)
+- [x] Cloudflare Pages SPA fallback is in `public/_redirects` (`/* /index.html 200`). Keep `vercel.json` as the current Vercel rewrite until that host is retired.
+- Staff URLs under `/staff` stay out of the sitemap, use `noindex`, and are disallowed in `robots.txt`. Do not add a Staff link to the navbar or footer.
 - [ ] Consider prerender/SSR later if Search Console shows weak JavaScript rendering
 - [ ] Add a dedicated Open Graph image
 - [ ] Replace remaining Unsplash/placeholder images and their alt text

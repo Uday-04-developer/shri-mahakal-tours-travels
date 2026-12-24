@@ -23,9 +23,10 @@ function seoFilesPlugin(siteUrl) {
 
       const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}\n</urlset>\n`
 
+      const robotsRules = 'User-agent: *\nAllow: /\nDisallow: /staff\n'
       const robots = origin
-        ? `User-agent: *\nAllow: /\n\nSitemap: ${origin}/sitemap.xml\n`
-        : `User-agent: *\nAllow: /\n\n# TODO: set VITE_SITE_URL so the sitemap URL is included here.\n`
+        ? `${robotsRules}\nSitemap: ${origin}/sitemap.xml\n`
+        : `${robotsRules}\n# TODO: set VITE_SITE_URL so the sitemap URL is included here.\n`
 
       fs.writeFileSync(path.join(outDir, 'sitemap.xml'), sitemap)
       fs.writeFileSync(path.join(outDir, 'robots.txt'), robots)
