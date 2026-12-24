@@ -46,4 +46,14 @@ export const staffApi = {
   addUser: (email, password) =>
     staffRequest('/api/staff/users', { method: 'POST', body: { email, password } }),
   removeUser: (id) => staffRequest(`/api/staff/users/${id}`, { method: 'DELETE' }),
+  listVehicles: () => staffRequest('/api/staff/vehicles'),
+  listBookings: ({ from, to, vehicleId, status } = {}) => {
+    const params = new URLSearchParams();
+    if (from) params.set('from', from);
+    if (to) params.set('to', to);
+    if (vehicleId) params.set('vehicle_id', vehicleId);
+    if (status) params.set('status', status);
+    const query = params.toString();
+    return staffRequest(`/api/staff/bookings${query ? `?${query}` : ''}`);
+  },
 };

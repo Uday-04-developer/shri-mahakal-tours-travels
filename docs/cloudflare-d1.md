@@ -2,7 +2,7 @@
 
 Staff booking data lives in Cloudflare D1. The browser never talks to D1. Pages Functions under `/api/*` are the only API.
 
-Public marketing pages stay static. Calendar, booking form, drivers, export, and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens will call.
+Public marketing pages stay static. The signed-in staff month calendar is at `/staff` ([staff-calendar.md](staff-calendar.md)). Booking form, drivers, export, and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens will call.
 
 ## Bindings
 

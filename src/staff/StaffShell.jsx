@@ -1,9 +1,11 @@
-import { Link, Outlet, useNavigate } from 'react-router-dom';
+import { Link, Outlet, useLocation, useNavigate } from 'react-router-dom';
 import { useStaffAuth } from './staffAuthContext';
 
 const StaffShell = () => {
   const { user, logout } = useStaffAuth();
   const navigate = useNavigate();
+  const location = useLocation();
+  const calendarWide = Boolean(user) && (location.pathname === '/staff' || location.pathname === '/staff/');
 
   const handleLogout = async () => {
     await logout();
@@ -11,7 +13,7 @@ const StaffShell = () => {
   };
 
   return (
-    <div className="staffApp">
+    <div className={`staffApp${calendarWide ? ' staffApp--calendar' : ''}`}>
       <a className="skip-link" href="#staff-main">
         Skip to content
       </a>
@@ -26,6 +28,9 @@ const StaffShell = () => {
                 {user.email}
                 <span>{user.role}</span>
               </p>
+              <Link className="staffHeader__link" to="/staff">
+                Calendar
+              </Link>
               {user.role === 'owner' ? (
                 <Link className="staffHeader__link" to="/staff/accounts">
                   Staff accounts
@@ -38,7 +43,7 @@ const StaffShell = () => {
           ) : null}
         </div>
       </header>
-      <main className="staffMain" id="staff-main">
+      <main className={`staffMain${calendarWide ? ' staffMain--calendar' : ''}`} id="staff-main">
         <Outlet />
       </main>
     </div>
