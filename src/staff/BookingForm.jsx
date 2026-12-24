@@ -1,4 +1,4 @@
-import { useEffect, useId, useState } from 'react';
+import { useEffect, useId, useMemo, useState } from 'react';
 import { staffApi } from './api';
 import {
   formatBookingInstant,
@@ -7,6 +7,8 @@ import {
   isEndOnOrAfterStart,
   timeInputValue,
 } from './calendar';
+import DriverPicker from './DriverPicker';
+import { driverLabel } from './phone';
 
 const emptyValues = (vehicleId, isoDate) => ({
   vehicle_id: vehicleId || '',
@@ -19,6 +21,7 @@ const emptyValues = (vehicleId, isoDate) => ({
   pickup: '',
   destination: '',
   notes: '',
+  driver_id: '',
 });
 
 const valuesFromBooking = (booking) => ({
@@ -32,6 +35,7 @@ const valuesFromBooking = (booking) => ({
   pickup: booking.pickup ?? '',
   destination: booking.destination ?? '',
   notes: booking.notes ?? '',
+  driver_id: booking.driver_id ?? '',
 });
 
 const payloadFromValues = (values, acknowledgeClash) => ({
@@ -45,6 +49,7 @@ const payloadFromValues = (values, acknowledgeClash) => ({
   pickup: values.pickup.trim(),
   destination: values.destination.trim(),
   notes: values.notes.trim(),
+  driver_id: values.driver_id || null,
   ...(acknowledgeClash ? { acknowledge_clash: true } : {}),
 });
 
@@ -60,6 +65,33 @@ const BookingForm = ({ mode, booking, vehicles, initialVehicleId, onClose, onSav
   const [confirmCancel, setConfirmCancel] = useState(false);
   const [error, setError] = useState('');
   const [submitting, setSubmitting] = useState(false);
+  const [drivers, setDrivers] = useState([]);
+
+  useEffect(() => {
+    if (readOnly) return undefined;
+    let cancelled = false;
+    staffApi
+      .listDrivers({ includeInactive: true })
+      .then((data) => {
+        if (!cancelled) setDrivers(data.drivers ?? []);
+      })
+      .catch((err) => {
+        if (cancelled) return;
+        if (err.status === 401) {
+          window.location.assign('/staff/login');
+          return;
+        }
+        setError(err.message || 'Could not load drivers');
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [readOnly]);
+
+  const pickerDrivers = useMemo(() => {
+    const selectedId = values.driver_id;
+    return drivers.filter((driver) => driver.active === 1 || driver.id === selectedId);
+  }, [drivers, values.driver_id]);
 
   useEffect(() => {
     const onKeyDown = (event) => {
@@ -268,6 +300,14 @@ const BookingForm = ({ mode, booking, vehicles, initialVehicleId, onClose, onSav
                   <dd>{booking.notes}</dd>
                 </div>
               ) : null}
+              <div>
+                <dt>Driver</dt>
+                <dd>
+                  {booking.driver_name
+                    ? driverLabel({ name: booking.driver_name, phone: booking.driver_phone })
+                    : 'No driver'}
+                </dd>
+              </div>
             </dl>
             <p className="staffBookingPanel__later">
               This cancelled booking stays in history and no longer counts as booked.
@@ -398,6 +438,27 @@ const BookingForm = ({ mode, booking, vehicles, initialVehicleId, onClose, onSav
                 onChange={(event) => setField('notes', event.target.value)}
               />
             </label>
+
+            <DriverPicker
+              drivers={pickerDrivers}
+              value={values.driver_id}
+              onChange={(driverId) => setField('driver_id', driverId)}
+              onAddDriver={async ({ name, phone }) => {
+                try {
+                  const data = await staffApi.createDriver({ name, phone });
+                  setDrivers((current) => {
+                    const next = current.filter((driver) => driver.id !== data.driver.id);
+                    return [...next, data.driver].sort((a, b) => a.name.localeCompare(b.name));
+                  });
+                  return data.driver;
+                } catch (err) {
+                  if (err.status === 401) {
+                    window.location.assign('/staff/login');
+                  }
+                  throw err;
+                }
+              }}
+            />
 
             {checkingClashes ? <p className="staffBookingForm__hint">Checking this car for clashes…</p> : null}
 

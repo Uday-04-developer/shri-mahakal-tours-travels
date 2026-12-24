@@ -69,4 +69,14 @@ export const staffApi = {
     if (excludeId) params.set('exclude_id', excludeId);
     return staffRequest(`/api/staff/bookings/clashes?${params.toString()}`);
   },
+  listDrivers: ({ q, includeInactive } = {}) => {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (includeInactive) params.set('include_inactive', '1');
+    const query = params.toString();
+    return staffRequest(`/api/staff/drivers${query ? `?${query}` : ''}`);
+  },
+  getDriver: (id) => staffRequest(`/api/staff/drivers/${id}`),
+  createDriver: (body) => staffRequest('/api/staff/drivers', { method: 'POST', body }),
+  updateDriver: (id, body) => staffRequest(`/api/staff/drivers/${id}`, { method: 'PATCH', body }),
 };

@@ -1,9 +1,9 @@
-import { findClashes, serializeBooking } from '../../../_lib/bookings.js';
+import { findClashes, getBookingWithDriver, serializeBooking } from '../../../_lib/bookings.js';
 import { isEndOnOrAfterStart, resolveBookingInstant } from '../../../_lib/datetime.js';
 import { error, json, nowIso, optionalText, readJson, trimString } from '../../../_lib/http.js';
 
 async function getBooking(db, id) {
-  return db.prepare('SELECT * FROM bookings WHERE id = ?').bind(id).first();
+  return getBookingWithDriver(db, id);
 }
 
 export async function onRequestGet(context) {

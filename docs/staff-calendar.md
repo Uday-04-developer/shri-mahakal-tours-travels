@@ -24,10 +24,10 @@ Times are India-local wall times stored as `YYYY-MM-DDTHH:MM:SS`. The calendar p
 ## Add, edit, and cancel
 
 - **Add booking** on the calendar header, or **Book this car** on a car row, opens the booking form.
-- Tap a confirmed span to edit that booking. The form includes car, start date and time, end date and time, customer name and phone, and optional pickup, destination, and notes.
+- Tap a confirmed span to edit that booking. The form includes car, start date and time, end date and time, customer name and phone, optional pickup, destination, and notes, and an optional driver.
 - To change when a trip finishes, open the booking, edit **End date** and **End time**, then **Save changes**.
 - End datetime must be on or after start datetime.
-- Driver stays empty on this form. A searchable driver dropdown is a later task.
+- Choose a driver from the searchable phone-book list, or add a new driver from the booking form. See [staff-drivers.md](staff-drivers.md).
 - Tap **Cancel booking** on an existing confirmed booking, then **Confirm cancel**. The booking stays on the calendar as cancelled history.
 
 Cancelled bookings stay in history and no longer count as booked. They open as a read-only history panel.
@@ -42,4 +42,4 @@ Cancelled bookings do not count as booked and they do not take part in clash hig
 
 ## Out of scope here
 
-Driver phone book and searchable driver dropdown; export; previous-year cleanup; public robots and sitemap changes.
+CSV export; previous-year cleanup; public robots and sitemap changes.

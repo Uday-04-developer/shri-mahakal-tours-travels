@@ -1,4 +1,10 @@
-import { annotateClashes, findClashes, serializeBooking } from '../../../_lib/bookings.js';
+import {
+  BOOKING_WITH_DRIVER_SQL,
+  annotateClashes,
+  findClashes,
+  getBookingWithDriver,
+  serializeBooking,
+} from '../../../_lib/bookings.js';
 import { isEndOnOrAfterStart, resolveBookingInstant } from '../../../_lib/datetime.js';
 import {
   error,
@@ -22,30 +28,30 @@ export async function onRequestGet(context) {
   const from = url.searchParams.get('from');
   const to = url.searchParams.get('to');
 
-  let sql = `SELECT * FROM bookings WHERE 1 = 1`;
+  let sql = `${BOOKING_WITH_DRIVER_SQL} WHERE 1 = 1`;
   const binds = [];
 
   if (vehicleId) {
-    sql += ' AND vehicle_id = ?';
+    sql += ' AND b.vehicle_id = ?';
     binds.push(vehicleId);
   }
   if (status) {
     if (status !== 'confirmed' && status !== 'cancelled') {
       return error('status must be confirmed or cancelled');
     }
-    sql += ' AND status = ?';
+    sql += ' AND b.status = ?';
     binds.push(status);
   }
   if (from) {
-    sql += ' AND end_at >= ?';
+    sql += ' AND b.end_at >= ?';
     binds.push(from.length === 10 ? `${from}T00:00:00` : from);
   }
   if (to) {
-    sql += ' AND start_at <= ?';
+    sql += ' AND b.start_at <= ?';
     binds.push(to.length === 10 ? `${to}T23:59:59` : to);
   }
 
-  sql += ' ORDER BY start_at ASC, created_at ASC';
+  sql += ' ORDER BY b.start_at ASC, b.created_at ASC';
   const { results } = await context.env.DB.prepare(sql).bind(...binds).run();
   const bookings = annotateClashes((results ?? []).map(serializeBooking));
   return json({ bookings });
@@ -136,9 +142,11 @@ export async function onRequestPost(context) {
     )
     .run();
 
+  const saved = await getBookingWithDriver(context.env.DB, booking.id);
+
   return json(
     {
-      booking: serializeBooking(booking),
+      booking: serializeBooking(saved ?? booking),
       clashes: clashes.map(serializeBooking),
     },
     201,

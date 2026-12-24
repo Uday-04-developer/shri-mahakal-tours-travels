@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { StaffAuthProvider } from './StaffAuth';
 import { useStaffAuth } from './staffAuthContext';
 import StaffAccounts from './StaffAccounts';
+import StaffDrivers from './StaffDrivers';
 import StaffHome from './StaffHome';
 import StaffLogin from './StaffLogin';
 import StaffSetup from './StaffSetup';
@@ -41,6 +42,14 @@ const StaffApp = () => (
           element={
             <RequireStaff>
               <StaffHome />
+            </RequireStaff>
+          }
+        />
+        <Route
+          path="drivers"
+          element={
+            <RequireStaff>
+              <StaffDrivers />
             </RequireStaff>
           }
         />

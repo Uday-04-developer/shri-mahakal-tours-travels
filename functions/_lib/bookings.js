@@ -18,6 +18,8 @@ export function serializeBooking(row) {
     destination: row.destination,
     notes: row.notes,
     driver_id: row.driver_id,
+    driver_name: row.driver_name ?? null,
+    driver_phone: row.driver_phone ?? null,
     status: row.status,
     created_by: row.created_by,
     created_at: row.created_at,
@@ -51,6 +53,14 @@ export async function findClashes(db, { vehicleId, startAt, endAt, excludeId = n
 
   const { results } = await stmt.run();
   return results ?? [];
+}
+
+export const BOOKING_WITH_DRIVER_SQL = `SELECT b.*, d.name AS driver_name, d.phone AS driver_phone
+  FROM bookings b
+  LEFT JOIN drivers d ON d.id = b.driver_id`;
+
+export async function getBookingWithDriver(db, id) {
+  return db.prepare(`${BOOKING_WITH_DRIVER_SQL} WHERE b.id = ?`).bind(id).first();
 }
 
 export function annotateClashes(bookings) {
