@@ -144,3 +144,18 @@ export async function requireUser(context) {
   if (!session) return { response: error('Authentication required', 401) };
   return session;
 }
+
+export function requireOwner(user) {
+  if (!user || user.role !== 'owner') {
+    return error('Owner access required', 403);
+  }
+  return null;
+}
+
+export async function revokeUserSessions(db, userId) {
+  await db.prepare('DELETE FROM staff_sessions WHERE user_id = ?').bind(userId).run();
+}
+
+export function isValidEmail(email) {
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}

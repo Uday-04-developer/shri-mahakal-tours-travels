@@ -1,5 +1,6 @@
 import {
   createSession,
+  isValidEmail,
   publicUser,
   sessionCookie,
   verifyPassword,
@@ -16,6 +17,7 @@ export async function onRequestPost(context) {
   const email = trimString(parsed.body.email).toLowerCase();
   const password = typeof parsed.body.password === 'string' ? parsed.body.password : '';
   if (!email || !password) return error('Email and password are required');
+  if (!isValidEmail(email)) return error('Invalid email or password', 401);
 
   const user = await context.env.DB.prepare(
     'SELECT id, email, role, active, password_hash FROM staff_users WHERE email = ?',

@@ -1,4 +1,6 @@
 # Copy to .dev.vars for local Pages Functions. Never commit .dev.vars.
 # Optional: when set, POST /api/staff/auth/setup also requires this header:
 #   X-Setup-Token: <value>
+# The /staff/setup page asks for this token when it is configured.
 # SETUP_TOKEN=
+# Never put the real owner password in this file or in git.

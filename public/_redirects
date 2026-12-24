@@ -1,0 +1,3 @@
+# SPA fallback so client routes such as /staff/login load the React app.
+# /api/* is handled by Pages Functions via _routes.json.
+/*    /index.html   200

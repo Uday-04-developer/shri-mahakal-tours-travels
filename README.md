@@ -2,7 +2,7 @@
 
 Public site: Vite + React.
 
-Staff booking data uses Cloudflare Pages Functions and D1. The browser never talks to D1. Local binding, migrations, and API notes: [docs/cloudflare-d1.md](docs/cloudflare-d1.md).
+Staff booking data uses Cloudflare Pages Functions and D1. The browser never talks to D1. Local binding, migrations, and API notes: [docs/cloudflare-d1.md](docs/cloudflare-d1.md). First owner setup and staff accounts: [docs/staff-login.md](docs/staff-login.md).
 
 ## React + Vite
 

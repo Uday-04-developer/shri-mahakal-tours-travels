@@ -1,0 +1,49 @@
+async function parseBody(response) {
+  const text = await response.text();
+  if (!text) return {};
+  try {
+    return JSON.parse(text);
+  } catch {
+    return { error: 'Unexpected server response' };
+  }
+}
+
+export async function staffRequest(path, { method = 'GET', body, headers } = {}) {
+  const response = await fetch(path, {
+    method,
+    credentials: 'include',
+    headers: {
+      ...(body ? { 'Content-Type': 'application/json' } : {}),
+      ...headers,
+    },
+    body: body ? JSON.stringify(body) : undefined,
+  });
+
+  const data = await parseBody(response);
+  if (!response.ok) {
+    const error = new Error(data.error || 'Request failed');
+    error.status = response.status;
+    error.data = data;
+    throw error;
+  }
+
+  return data;
+}
+
+export const staffApi = {
+  me: () => staffRequest('/api/staff/auth/me'),
+  login: (email, password) =>
+    staffRequest('/api/staff/auth/login', { method: 'POST', body: { email, password } }),
+  logout: () => staffRequest('/api/staff/auth/logout', { method: 'POST' }),
+  setupStatus: () => staffRequest('/api/staff/auth/setup'),
+  setup: (email, password, setupToken) =>
+    staffRequest('/api/staff/auth/setup', {
+      method: 'POST',
+      body: { email, password },
+      headers: setupToken ? { 'X-Setup-Token': setupToken } : undefined,
+    }),
+  listUsers: () => staffRequest('/api/staff/users'),
+  addUser: (email, password) =>
+    staffRequest('/api/staff/users', { method: 'POST', body: { email, password } }),
+  removeUser: (id) => staffRequest(`/api/staff/users/${id}`, { method: 'DELETE' }),
+};
