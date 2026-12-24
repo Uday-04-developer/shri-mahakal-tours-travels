@@ -55,8 +55,9 @@ Owner accounts cannot be removed from the staff screen.
 - `/staff/setup` — first owner only
 - `/staff/login` — sign in
 - `/staff` — signed-in staff month calendar, with add, edit, and cancel
+- `/staff/drivers` — signed-in driver phone book
 - `/staff/accounts` — owner staff list, add, and remove
 
-Calendar details: [staff-calendar.md](staff-calendar.md).
+Calendar details: [staff-calendar.md](staff-calendar.md). Driver phone book: [staff-drivers.md](staff-drivers.md).
 
-Unauthenticated visits to `/staff` or `/staff/accounts` go to `/staff/login`.
+Unauthenticated visits to `/staff`, `/staff/drivers`, or `/staff/accounts` go to `/staff/login`.

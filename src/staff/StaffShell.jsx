@@ -31,6 +31,9 @@ const StaffShell = () => {
               <Link className="staffHeader__link" to="/staff">
                 Calendar
               </Link>
+              <Link className="staffHeader__link" to="/staff/drivers">
+                Drivers
+              </Link>
               {user.role === 'owner' ? (
                 <Link className="staffHeader__link" to="/staff/accounts">
                   Staff accounts
