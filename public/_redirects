@@ -1,0 +1,4 @@
+# Cloudflare Pages SPA fallback: unmatched client routes serve the app shell.
+# Static files (assets, cars, robots.txt, sitemap.xml) are served first.
+# Pages Functions are not affected by this file.
+/*    /index.html   200
