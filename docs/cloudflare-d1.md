@@ -2,7 +2,7 @@
 
 Staff booking data lives in Cloudflare D1. The browser never talks to D1. Pages Functions under `/api/*` are the only API.
 
-Public marketing pages stay static. The signed-in staff month calendar and booking form are at `/staff` ([staff-calendar.md](staff-calendar.md)). The driver phone book is at `/staff/drivers` ([staff-drivers.md](staff-drivers.md)). Export and SEO hiding are later tasks. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens call.
+Public marketing pages stay static. The signed-in staff month calendar and booking form are at `/staff` ([staff-calendar.md](staff-calendar.md)). The driver phone book is at `/staff/drivers` ([staff-drivers.md](staff-drivers.md)). CSV export and previous-year cleanup are at `/staff/records` ([staff-export.md](staff-export.md)). Public SEO hiding is a later task. Staff login and owner-created accounts: [staff-login.md](staff-login.md). This document covers the database, local bindings, and the Functions those later screens call.
 
 ## Bindings
 
@@ -75,11 +75,13 @@ Authenticated staff:
 - `GET|POST /api/staff/drivers` · `GET|PATCH /api/staff/drivers/:id`
 - `GET|POST /api/staff/bookings` · `GET|PATCH /api/staff/bookings/:id`
 - `GET /api/staff/bookings/clashes?vehicle_id=&start_at=&end_at=`
+- `GET /api/staff/bookings/export` — download all bookings as CSV
 
 Owner only:
 
 - `GET|POST /api/staff/users` — list accounts, add or reactivate staff
 - `DELETE /api/staff/users/:id` — deactivate a staff account
+- `GET|POST /api/staff/bookings/cleanup` — previous-year delete after a current CSV export
 
 `password_hash` is never returned.
 

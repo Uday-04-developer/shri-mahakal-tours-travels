@@ -40,6 +40,7 @@ When a new or edited confirmed booking overlaps another confirmed booking on the
 
 Cancelled bookings do not count as booked and they do not take part in clash highlighting.
 
-## Out of scope here
+## Records
 
-CSV export; previous-year cleanup; public robots and sitemap changes.
+CSV export and owner-only previous-year cleanup are on `/staff/records`. See [staff-export.md](staff-export.md). Public robots and sitemap changes stay out of this calendar task.
+

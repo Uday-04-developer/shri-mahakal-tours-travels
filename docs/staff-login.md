@@ -43,10 +43,10 @@ Removing a staff account deactivates it and ends that person's sessions. The row
 
 ## Roles
 
-| Role | Staff area | Add or remove staff |
-| --- | --- | --- |
-| Owner | Yes | Yes |
-| Staff | Yes | No |
+| Role | Staff area | Add or remove staff | Delete previous-year bookings |
+| --- | --- | --- | --- |
+| Owner | Yes | Yes | Yes |
+| Staff | Yes | No | No |
 
 Owner accounts cannot be removed from the staff screen.
 
@@ -56,8 +56,9 @@ Owner accounts cannot be removed from the staff screen.
 - `/staff/login` — sign in
 - `/staff` — signed-in staff month calendar, with add, edit, and cancel
 - `/staff/drivers` — signed-in driver phone book
+- `/staff/records` — signed-in CSV export; owner previous-year cleanup
 - `/staff/accounts` — owner staff list, add, and remove
 
-Calendar details: [staff-calendar.md](staff-calendar.md). Driver phone book: [staff-drivers.md](staff-drivers.md).
+Calendar details: [staff-calendar.md](staff-calendar.md). Driver phone book: [staff-drivers.md](staff-drivers.md). CSV export and previous-year cleanup: [staff-export.md](staff-export.md).
 
-Unauthenticated visits to `/staff`, `/staff/drivers`, or `/staff/accounts` go to `/staff/login`.
+Unauthenticated visits to `/staff`, `/staff/drivers`, `/staff/records`, or `/staff/accounts` go to `/staff/login`.
